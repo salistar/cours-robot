@@ -1,0 +1,4 @@
+# Réglages de Robocop, le contrôleur de style des fichiers .robot
+[tool.robocop.lint]
+# Nos noms de tests et de mots-clés sont des phrases : pas de documentation obligatoire sur chacun.
+ignore = ["DOC01", "DOC02"]

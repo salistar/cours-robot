@@ -1,0 +1,4 @@
+# Options de la série de fumée : robot --argumentfile fumee.args tests
+--include fumee
+--outputdir resultats-fumee
+--name Fumée

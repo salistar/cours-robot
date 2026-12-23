@@ -1,0 +1,95 @@
+{
+  "cle": "robot",
+  "titre": "Robot Framework",
+  "sousTitre": "Des mots-clés à l'intégration continue : web, API, données et Python",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+    "Savoir utiliser un PC sous Windows et ouvrir PowerShell",
+    "Quelques notions d'informatique ; aucune expérience de Robot Framework n'est nécessaire",
+    "Python 3.11, Node.js 20 ou plus et Chrome pour les TP"
+  ],
+  "acquis": [
+    "Installer Robot Framework dans un environnement isolé et réparer les pannes courantes",
+    "Écrire des tests lisibles et organiser les mots-clés dans des ressources",
+    "Tester une page web avec des sélecteurs stables et de vraies attentes",
+    "Tester une API : code, forme, valeurs, effet et cas d'erreur",
+    "Multiplier les cas avec des modèles, des valeurs limites et un fichier CSV",
+    "Écrire et tester sa propre bibliothèque de mots-clés en Python",
+    "Trouver la cause d'un échec avec le rapport, le journal et les captures",
+    "Lancer les tests par tags, en parallèle et dans une chaîne d'intégration continue"
+  ],
+  "modules": [
+    {
+      "n": 1,
+      "slug": "01-principes-et-mots-cles",
+      "titre": "Principes et mots-clés",
+      "objectif": "Comprendre ce que fait Robot Framework, ce qu'est un mot-clé, et quand choisir cet outil."
+    },
+    {
+      "n": 2,
+      "slug": "02-installation",
+      "titre": "Installer Robot Framework",
+      "objectif": "Installer un environnement propre et isolé, démarrer le site d'entraînement et réparer les pannes courantes."
+    },
+    {
+      "n": 3,
+      "slug": "03-premier-test",
+      "titre": "Ton premier test",
+      "objectif": "Écrire un premier test, le lancer, le voir échouer pour de bonnes raisons, puis ouvrir un vrai navigateur."
+    },
+    {
+      "n": 4,
+      "slug": "04-syntaxe-et-variables",
+      "titre": "Syntaxe, variables et types",
+      "objectif": "Utiliser les variables, comprendre pourquoi cinq n'est pas toujours cinq, et choisir la bonne portée."
+    },
+    {
+      "n": 5,
+      "slug": "05-mots-cles-et-ressources",
+      "titre": "Tes mots-clés et tes ressources",
+      "objectif": "Écrire des mots-clés clairs, leur passer des valeurs, et les partager entre plusieurs fichiers."
+    },
+    {
+      "n": 6,
+      "slug": "06-tests-web",
+      "titre": "Tester une page web",
+      "objectif": "Trouver les bons éléments, attendre au bon moment, et tester la connexion et le panier dans un vrai navigateur."
+    },
+    {
+      "n": 7,
+      "slug": "07-tests-api",
+      "titre": "Tester une API",
+      "objectif": "Appeler un service sans navigateur, vérifier le code, le contenu et l'effet, puis simuler une panne du serveur."
+    },
+    {
+      "n": 8,
+      "slug": "08-tests-pilotes-par-les-donnees",
+      "titre": "Un test, beaucoup de données",
+      "objectif": "Séparer le scénario et les valeurs, choisir les bonnes valeurs, et lire les cas dans un fichier."
+    },
+    {
+      "n": 9,
+      "slug": "09-bibliotheque-python",
+      "titre": "Écrire une bibliothèque Python",
+      "objectif": "Transformer une fonction Python en mot-clé, convertir les types, produire des erreurs claires et tester sa bibliothèque."
+    },
+    {
+      "n": 10,
+      "slug": "10-controle-et-erreurs",
+      "titre": "Conditions, boucles et erreurs",
+      "objectif": "Utiliser IF, FOR, WHILE et TRY à bon escient, et garantir le nettoyage même après un échec."
+    },
+    {
+      "n": 11,
+      "slug": "11-rapports-et-debogage",
+      "titre": "Rapports et débogage",
+      "objectif": "Lire un échec dans le bon ordre, trouver la vraie cause, et traiter les tests instables sans se mentir."
+    },
+    {
+      "n": 12,
+      "slug": "12-tags-parallele-et-ci",
+      "titre": "Tags, exécution parallèle et CI",
+      "objectif": "Choisir les tests avec des tags, diviser le temps d'attente, et lancer le tout à chaque changement de code."
+    }
+  ]
+}

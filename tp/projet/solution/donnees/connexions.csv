@@ -1,0 +1,5 @@
+cas;email;mdp;attendu
+compte valide;testeur@example.com;Secret123;200
+mot de passe faux;testeur@example.com;faux;401
+compte inconnu;inconnu@example.com;Secret123;401
+mot de passe vide;testeur@example.com;;401

@@ -1,0 +1,6 @@
+.venv/
+resultats*/
+pabot_results/
+__pycache__/
+.pabotsuitenames
+.robocop_cache/
