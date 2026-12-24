@@ -1,0 +1,571 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.260
+Bienvenue dans ce cours sur Robot Framework.
+
+00:00:03.260 --> 00:00:07.460
+En douze modules, on va partir de zéro et arriver à un vrai projet de tests,
+
+00:00:07.460 --> 00:00:12.380
+avec un site web, une API, du Python et une exécution automatique.
+
+00:00:12.380 --> 00:00:14.860
+Dans ce premier module, on pose les idées.
+
+00:00:14.860 --> 00:00:18.175
+Pas encore d'installation, juste la bonne façon de penser.
+
+00:00:19.175 --> 00:00:22.680
+Je suis Idriss Kriouile, ingénieur QA senior,
+
+00:00:22.680 --> 00:00:26.560
+spécialisé en automatisation des tests et en qualité dans la CI/CD.
+
+00:00:26.560 --> 00:00:30.561
+Je suis aujourd'hui Tech Lead Automation et QA chez ALTEN.
+
+00:00:31.161 --> 00:00:34.060
+J'ai plus de huit ans d'expérience, dans la banque,
+
+00:00:34.060 --> 00:00:37.600
+la monétique, l'ERP industriel et le retail.
+
+00:00:37.600 --> 00:00:41.060
+J'ai utilisé Robot Framework avec Python chez HPS,
+
+00:00:41.060 --> 00:00:43.400
+sur la plateforme de paiement PowerCARD,
+
+00:00:43.400 --> 00:00:45.192
+puis sur l'ERP de Sylob.
+
+00:00:46.192 --> 00:00:48.792
+Voici ce que je te promets pour ces dix minutes.
+
+00:00:49.392 --> 00:00:52.020
+D'abord, tu sauras présenter l'outil simplement,
+
+00:00:52.020 --> 00:00:56.172
+à un collègue ou à un recruteur, sans réciter une définition.
+
+00:00:56.772 --> 00:01:01.920
+Ensuite, tu sauras lire un test écrit par quelqu'un d'autre et dire ce qu'il vérifie.
+
+00:01:01.920 --> 00:01:04.620
+C'est la première compétence d'un ingénieur QA,
+
+00:01:04.620 --> 00:01:05.990
+avant même d'écrire.
+
+00:01:06.590 --> 00:01:09.440
+Tu sauras aussi où ranger chaque morceau,
+
+00:01:09.440 --> 00:01:12.040
+le test, le mot-clé, la technique.
+
+00:01:12.040 --> 00:01:15.477
+C'est ce qui sépare un projet propre d'un projet que tout le monde fuit.
+
+00:01:16.077 --> 00:01:17.616
+Enfin, tu sauras dire non.
+
+00:01:17.616 --> 00:01:20.140
+Robot Framework n'est pas la réponse à tout,
+
+00:01:20.140 --> 00:01:23.490
+et un bon professionnel connaît les limites de ses outils.
+
+00:01:24.490 --> 00:01:27.880
+Robot Framework est un outil libre et gratuit.
+
+00:01:27.880 --> 00:01:31.400
+Il lit des fichiers texte, il exécute ce qui est écrit dedans,
+
+00:01:31.400 --> 00:01:33.322
+puis il fabrique un rapport.
+
+00:01:33.922 --> 00:01:37.020
+Sa particularité, c'est la forme des tests.
+
+00:01:37.020 --> 00:01:40.560
+Tu n'écris pas des fonctions avec des parenthèses et des points-virgules.
+
+00:01:40.560 --> 00:01:43.580
+Tu écris des lignes qui ressemblent à des phrases.
+
+00:01:43.580 --> 00:01:49.477
+Un testeur manuel, un responsable métier ou un développeur peuvent tous comprendre la même page.
+
+00:01:50.477 --> 00:01:55.260
+Regarde ce fichier. Il vient du projet que nous allons construire ensemble.
+
+00:01:55.260 --> 00:01:59.024
+Prends trois secondes pour le lire, même si tu n'as jamais vu cet outil.
+
+00:01:59.624 --> 00:02:02.760
+Le premier test s'appelle Connexion Réussie.
+
+00:02:02.760 --> 00:02:05.600
+Il se connecte avec une adresse et un mot de passe,
+
+00:02:05.600 --> 00:02:07.860
+puis il vérifie que la connexion a réussi.
+
+00:02:07.860 --> 00:02:11.068
+Tu as compris sans aucune explication technique.
+
+00:02:11.668 --> 00:02:14.480
+Le deuxième test utilise le même mot-clé,
+
+00:02:14.480 --> 00:02:17.880
+avec un mauvais mot de passe, et il attend un refus.
+
+00:02:17.880 --> 00:02:21.149
+Une seule valeur change, et l'attente change avec elle.
+
+00:02:21.749 --> 00:02:23.560
+Remarque ce qui n'est pas là.
+
+00:02:23.560 --> 00:02:26.060
+Aucun bouton, aucun identifiant de champ,
+
+00:02:26.060 --> 00:02:30.460
+aucune attente. Ces détails existent, mais ils sont rangés ailleurs.
+
+00:02:30.460 --> 00:02:32.581
+Le test raconte seulement l'histoire.
+
+00:02:33.581 --> 00:02:37.380
+Tout repose sur une idée, le mot-clé, en anglais keyword.
+
+00:02:37.380 --> 00:02:40.080
+Un mot-clé, c'est une action qui porte un nom.
+
+00:02:40.080 --> 00:02:43.699
+Ajouter au panier, vérifier un total, appeler un service.
+
+00:02:44.299 --> 00:02:47.640
+Il peut recevoir des valeurs, qu'on appelle des arguments.
+
+00:02:47.640 --> 00:02:50.700
+Ajouter au panier a besoin de savoir quoi ajouter.
+
+00:02:50.700 --> 00:02:53.440
+Et surtout, un mot-clé peut en appeler d'autres.
+
+00:02:53.440 --> 00:02:55.560
+C'est comme une recette de cuisine qui dit,
+
+00:02:55.560 --> 00:02:58.549
+prépare la pâte. La pâte a elle aussi sa recette.
+
+00:02:59.549 --> 00:03:02.160
+Voyons cet emboîtement sur un cas réel,
+
+00:03:02.160 --> 00:03:05.520
+le total d'un panier. Tout en haut, il y a le test.
+
+00:03:05.520 --> 00:03:07.054
+Il dit ce que l'on veut prouver.
+
+00:03:07.654 --> 00:03:10.500
+Juste en dessous, deux mots-clés du métier.
+
+00:03:10.500 --> 00:03:13.320
+Remplir le panier, puis vérifier le total.
+
+00:03:13.320 --> 00:03:16.296
+Quelqu'un qui connaît le magasin comprend ces deux phrases.
+
+00:03:16.896 --> 00:03:20.460
+Remplir le panier s'appuie sur deux actions plus petites,
+
+00:03:20.460 --> 00:03:23.514
+ouvrir la page des produits et ajouter un article.
+
+00:03:24.114 --> 00:03:26.893
+Et tout en bas, on trouve les gestes techniques,
+
+00:03:26.893 --> 00:03:29.520
+cliquer sur un bouton, attendre un message,
+
+00:03:29.520 --> 00:03:32.660
+comparer un texte. Ceux-là viennent d'une bibliothèque,
+
+00:03:32.660 --> 00:03:34.440
+et leurs noms sont en anglais.
+
+00:03:34.440 --> 00:03:36.520
+Plus on descend, plus c'est technique.
+
+00:03:36.520 --> 00:03:38.461
+Plus on monte, plus c'est lisible.
+
+00:03:39.461 --> 00:03:41.820
+Une question revient toujours chez les débutants.
+
+00:03:41.820 --> 00:03:43.320
+Qui a écrit ces mots-clés ?
+
+00:03:43.320 --> 00:03:44.773
+Il y a quatre sources.
+
+00:03:45.373 --> 00:03:47.920
+La première est livrée avec l'outil.
+
+00:03:47.920 --> 00:03:50.700
+Comparer deux valeurs, écrire dans le journal,
+
+00:03:50.700 --> 00:03:53.460
+manipuler une liste, une date ou un fichier.
+
+00:03:53.460 --> 00:03:54.929
+Tu n'installes rien de plus.
+
+00:03:55.529 --> 00:03:58.673
+La deuxième, ce sont des bibliothèques à ajouter.
+
+00:03:58.673 --> 00:04:01.063
+SeleniumLibrary pilote un navigateur.
+
+00:04:01.063 --> 00:04:07.604
+RequestsLibrary appelle une API, c'est-à-dire la porte d'entrée par laquelle deux programmes se parlent.
+
+00:04:08.204 --> 00:04:13.360
+La troisième, c'est toi. Tu assembles des mots-clés existants pour en créer un nouveau,
+
+00:04:13.360 --> 00:04:15.520
+avec le vocabulaire de ton produit.
+
+00:04:15.520 --> 00:04:17.539
+C'est là que tu passeras le plus de temps.
+
+00:04:18.139 --> 00:04:21.500
+La quatrième, c'est encore toi, mais en Python,
+
+00:04:21.500 --> 00:04:24.580
+quand il y a un calcul ou une logique un peu compliquée.
+
+00:04:24.580 --> 00:04:27.000
+Une fonction Python devient un mot-clé.
+
+00:04:27.000 --> 00:04:28.979
+On y consacrera un module entier.
+
+00:04:29.979 --> 00:04:31.900
+Mettons ces sources dans l'ordre.
+
+00:04:31.900 --> 00:04:35.300
+À gauche, les tests. Ils répondent à la question quoi.
+
+00:04:35.300 --> 00:04:36.921
+Quelle règle est-ce que je vérifie ?
+
+00:04:37.522 --> 00:04:39.540
+Ensuite, les mots-clés métier.
+
+00:04:39.540 --> 00:04:43.697
+Ils répondent à la question comment, mais avec les mots de ton application.
+
+00:04:43.697 --> 00:04:47.100
+Si l'identifiant d'un champ change, c'est ici qu'on corrige,
+
+00:04:47.100 --> 00:04:48.084
+une seule fois.
+
+00:04:48.684 --> 00:04:51.800
+Puis les bibliothèques. Elles connaissent la technique,
+
+00:04:51.800 --> 00:04:54.700
+le navigateur, le réseau, la base de données.
+
+00:04:54.700 --> 00:04:56.386
+Tu ne les modifies presque jamais.
+
+00:04:56.986 --> 00:04:59.780
+Et enfin l'application. Robot Framework,
+
+00:04:59.780 --> 00:05:02.640
+lui, ne sait rien du web ni des bases de données.
+
+00:05:02.640 --> 00:05:06.080
+Il organise, il appelle, il compte et il rapporte.
+
+00:05:06.080 --> 00:05:08.960
+C'est pour cela qu'un seul outil peut tester un écran,
+
+00:05:08.960 --> 00:05:11.423
+une API et un fichier dans le même scénario.
+
+00:05:12.423 --> 00:05:15.106
+Que se passe-t-il quand tu lances la commande ?
+
+00:05:15.106 --> 00:05:18.300
+Robot lit d'abord tous les fichiers et construit la liste des tests.
+
+00:05:18.300 --> 00:05:22.095
+Si une ligne est mal écrite, il le sait dès cette étape.
+
+00:05:22.695 --> 00:05:25.300
+Puis il exécute les tests un par un.
+
+00:05:25.300 --> 00:05:27.780
+Pour chaque ligne, il cherche le mot-clé,
+
+00:05:27.780 --> 00:05:30.480
+lui passe les valeurs, et attend la réponse.
+
+00:05:30.480 --> 00:05:32.620
+Si la bibliothèque renvoie une erreur,
+
+00:05:32.620 --> 00:05:36.721
+le mot-clé échoue, le test s'arrête, et Robot passe au test suivant.
+
+00:05:37.321 --> 00:05:40.400
+À la fin, il écrit ses rapports et rend un nombre,
+
+00:05:40.400 --> 00:05:43.980
+le code de retour. Zéro veut dire que tout est vert.
+
+00:05:43.980 --> 00:05:47.000
+C'est ce nombre que lit la CI, l'intégration continue,
+
+00:05:47.000 --> 00:05:50.343
+donc la machine qui lance les tests à chaque changement de code.
+
+00:05:51.343 --> 00:05:54.480
+Comparons deux façons d'écrire le même contrôle.
+
+00:05:54.480 --> 00:05:56.335
+Les deux fonctionnent le premier jour.
+
+00:05:56.935 --> 00:05:58.980
+À gauche, tout est dans le test.
+
+00:05:58.980 --> 00:06:01.780
+On voit les champs, les boutons, les positions.
+
+00:06:01.780 --> 00:06:05.440
+Imagine maintenant vingt tests qui commencent par ces quatre lignes.
+
+00:06:05.440 --> 00:06:07.920
+Le jour où la page de connexion change,
+
+00:06:07.920 --> 00:06:10.467
+tu corriges vingt fichiers, et tu en oublies deux.
+
+00:06:11.067 --> 00:06:15.160
+À droite, deux lignes. Les détails sont dans un fichier partagé.
+
+00:06:15.160 --> 00:06:17.600
+La page change, tu corriges un seul endroit,
+
+00:06:17.600 --> 00:06:20.040
+et les vingt tests repassent au vert.
+
+00:06:20.040 --> 00:06:24.200
+Retiens cette image. L'outil ne rend pas les tests lisibles à lui seul.
+
+00:06:24.200 --> 00:06:26.717
+Ce sont tes noms et ton découpage qui le font.
+
+00:06:27.717 --> 00:06:30.040
+Parlons franchement du choix de l'outil.
+
+00:06:30.040 --> 00:06:34.027
+Un ingénieur qui propose la même solution partout n'est pas crédible.
+
+00:06:34.627 --> 00:06:37.700
+Robot est fort quand plusieurs profils travaillent ensemble,
+
+00:06:37.700 --> 00:06:40.280
+et quand un parcours traverse l'écran,
+
+00:06:40.280 --> 00:06:42.280
+l'API et la base de données.
+
+00:06:42.280 --> 00:06:44.680
+Le rapport est lisible sans rien ajouter.
+
+00:06:45.280 --> 00:06:49.260
+Si l'équipe est composée uniquement de développeurs TypeScript,
+
+00:06:49.260 --> 00:06:52.100
+Playwright Test leur parlera davantage.
+
+00:06:52.100 --> 00:06:55.020
+Ils garderont le même langage que l'application,
+
+00:06:55.020 --> 00:06:56.708
+donc ils maintiendront les tests.
+
+00:06:57.308 --> 00:06:59.825
+Pour quatre-vingts cas d'un calcul de taxe,
+
+00:06:59.825 --> 00:07:01.369
+écris des tests unitaires.
+
+00:07:01.369 --> 00:07:03.760
+Ils s'exécutent en quelques millisecondes,
+
+00:07:03.760 --> 00:07:05.030
+au plus près du code.
+
+00:07:05.630 --> 00:07:08.400
+Et pour simuler des milliers d'utilisateurs,
+
+00:07:08.400 --> 00:07:10.953
+il faut un outil de charge, comme JMeter.
+
+00:07:10.953 --> 00:07:13.461
+Robot Framework n'est pas fait pour cela.
+
+00:07:14.461 --> 00:07:17.800
+Pendant tout le cours, on teste la même application,
+
+00:07:17.800 --> 00:07:21.020
+une petite boutique qui tourne sur ton ordinateur.
+
+00:07:21.020 --> 00:07:23.020
+Elle est fournie avec les travaux pratiques,
+
+00:07:23.020 --> 00:07:25.990
+et elle ne demande aucune connexion à Internet.
+
+00:07:26.590 --> 00:07:28.840
+Elle vend quatre produits, un clavier,
+
+00:07:28.840 --> 00:07:31.300
+une souris, un écran et un casque.
+
+00:07:31.300 --> 00:07:34.080
+La liste arrive avec un petit retard, exprès,
+
+00:07:34.080 --> 00:07:36.270
+pour t'apprendre à attendre correctement.
+
+00:07:36.870 --> 00:07:40.000
+Le casque est épuisé, et son bouton est gris.
+
+00:07:40.000 --> 00:07:42.320
+C'est un cas à tester comme les autres.
+
+00:07:42.320 --> 00:07:45.760
+Il y a aussi une page de connexion, un panier avec un total,
+
+00:07:45.760 --> 00:07:47.956
+et une API derrière tout cela.
+
+00:07:48.956 --> 00:07:51.380
+Un premier exercice, sans clavier.
+
+00:07:51.380 --> 00:07:55.080
+Pour les trois premières situations, choisis un outil et donne une raison.
+
+00:07:55.080 --> 00:07:58.440
+Pour la quatrième, il n'y a pas d'outil à choisir.
+
+00:07:58.440 --> 00:08:00.813
+Dis plutôt quelle couche du projet il manque.
+
+00:08:01.413 --> 00:08:07.204
+Mets la vidéo en pause, écris tes quatre réponses avec une phrase de justification, puis reviens.
+
+00:08:12.204 --> 00:08:16.040
+Pour le parcours de commande, Robot Framework est un bon choix.
+
+00:08:16.040 --> 00:08:19.526
+Il mélange les techniques, et le métier peut relire le test.
+
+00:08:20.126 --> 00:08:22.140
+Pour la taxe, des tests unitaires.
+
+00:08:22.140 --> 00:08:24.180
+Tu peux garder un ou deux cas dans Robot,
+
+00:08:24.180 --> 00:08:27.257
+pour montrer la règle au métier, mais pas les quatre-vingts.
+
+00:08:27.857 --> 00:08:32.320
+Pour les deux mille utilisateurs, un outil de charge comme JMeter.
+
+00:08:32.320 --> 00:08:36.680
+Lancer deux mille navigateurs avec Robot mettrait surtout ta machine à genoux.
+
+00:08:37.280 --> 00:08:40.240
+Et pour les vingt-cinq étapes copiées huit fois,
+
+00:08:40.240 --> 00:08:41.860
+il manque la couche métier.
+
+00:08:41.860 --> 00:08:44.180
+On crée un mot-clé qui porte l'intention,
+
+00:08:44.180 --> 00:08:47.585
+par exemple passer une commande, et les huit tests l'appellent.
+
+00:08:48.585 --> 00:08:52.180
+Question. L'identifiant du champ e-mail change dans la page.
+
+00:08:52.180 --> 00:08:54.820
+Que corriges-tu dans un projet bien organisé ?
+
+00:08:54.820 --> 00:08:57.400
+Réponse A, chaque test qui se connecte.
+
+00:08:57.400 --> 00:09:00.480
+Réponse B, le mot-clé métier, à un seul endroit.
+
+00:09:00.480 --> 00:09:03.292
+Réponse C, la bibliothèque SeleniumLibrary.
+
+00:09:03.892 --> 00:09:07.507
+Réfléchis quelques secondes, en repensant aux couches du projet.
+
+00:09:14.107 --> 00:09:18.460
+C'est la réponse B. Le détail technique vit dans le mot-clé métier.
+
+00:09:18.460 --> 00:09:20.840
+La réponse A décrit un projet mal découpé,
+
+00:09:20.840 --> 00:09:23.900
+où la même information est recopiée partout.
+
+00:09:23.900 --> 00:09:27.940
+La réponse C est fausse, car la bibliothèque sait cliquer et écrire,
+
+00:09:27.940 --> 00:09:29.519
+mais elle ne connaît pas ta page.
+
+00:09:30.519 --> 00:09:33.440
+Résumons. Un test Robot est une suite de mots-clés,
+
+00:09:33.440 --> 00:09:35.831
+et chaque mot-clé peut en cacher d'autres.
+
+00:09:36.431 --> 00:09:39.380
+Robot Framework organise et rapporte.
+
+00:09:39.380 --> 00:09:42.008
+Ce sont les bibliothèques qui touchent au navigateur,
+
+00:09:42.008 --> 00:09:43.584
+au réseau ou aux fichiers.
+
+00:09:44.184 --> 00:09:46.700
+Les détails techniques restent hors des tests,
+
+00:09:46.700 --> 00:09:49.906
+dans une couche métier que tu vas apprendre à écrire.
+
+00:09:50.506 --> 00:09:53.780
+Dans le prochain module, on passe à la pratique.
+
+00:09:53.780 --> 00:09:57.420
+On installe Python, Robot Framework et le site d'entraînement,
+
+00:09:57.420 --> 00:10:01.160
+et on apprend à réparer les pannes d'installation les plus courantes.
+
+00:10:01.160 --> 00:10:02.308
+À tout de suite.

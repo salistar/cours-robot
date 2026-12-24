@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.000
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.000 --> 00:00:07.660
+Derrière chaque page web, il y a un serveur qui répond à des questions.
+
+00:00:07.660 --> 00:00:10.060
+Dans ce module, on lui parle directement.
+
+00:00:10.060 --> 00:00:13.140
+Les tests deviennent plus rapides, et quand ils échouent,
+
+00:00:13.140 --> 00:00:15.620
+on sait tout de suite de quel côté chercher.
+
+00:00:15.620 --> 00:00:19.503
+On terminera par une astuce, tester une panne du serveur sans le casser.
+
+00:00:20.503 --> 00:00:23.660
+API veut dire interface de programmation.
+
+00:00:23.660 --> 00:00:25.060
+C'est le guichet d'une application.
+
+00:00:25.060 --> 00:00:29.300
+Un programme se présente, pose une question dans un format précis,
+
+00:00:29.300 --> 00:00:31.040
+et reçoit une réponse.
+
+00:00:31.640 --> 00:00:37.040
+Quand tu ouvres la page des produits, ton navigateur va à ce guichet et demande la liste.
+
+00:00:37.040 --> 00:00:40.520
+Nous allons faire la même demande, sans ouvrir de page.
+
+00:00:40.520 --> 00:00:43.140
+Les données échangées sont écrites en JSON,
+
+00:00:43.140 --> 00:00:46.411
+un format texte avec des paires, un nom et une valeur.
+
+00:00:47.411 --> 00:00:51.420
+Regarde les deux chemins. Le test web traverse le navigateur,
+
+00:00:51.420 --> 00:00:54.120
+puis la page, puis l'API. Beaucoup d'étapes,
+
+00:00:54.120 --> 00:00:55.872
+donc beaucoup de raisons d'échouer.
+
+00:00:56.472 --> 00:00:59.040
+Le test d'API va droit au but.
+
+00:00:59.040 --> 00:01:01.040
+S'il échoue, la page n'y est pour rien,
+
+00:01:01.040 --> 00:01:02.008
+c'est le service.
+
+00:01:02.608 --> 00:01:05.180
+Alors, faut-il abandonner les tests web ?
+
+00:01:05.180 --> 00:01:07.700
+Non. On vérifie les règles avec l'API,
+
+00:01:07.700 --> 00:01:09.480
+tous les cas, toutes les limites.
+
+00:01:09.480 --> 00:01:13.760
+Et on garde quelques tests web pour ce que voit vraiment l'utilisateur.
+
+00:01:13.760 --> 00:01:14.987
+Les deux se complètent.
+
+00:01:15.987 --> 00:01:18.500
+Chaque réponse commence par un nombre,
+
+00:01:18.500 --> 00:01:24.638
+le code HTTP. HTTP, c'est le langage commun entre un navigateur et un serveur.
+
+00:01:25.238 --> 00:01:28.078
+Les codes en deux cents disent que tout s'est bien passé.
+
+00:01:28.678 --> 00:01:32.462
+Les codes en quatre cents disent que la demande pose problème.
+
+00:01:32.462 --> 00:01:36.060
+Mal écrite, refusée, ou envoyée à la mauvaise adresse.
+
+00:01:36.060 --> 00:01:38.590
+C'est le client qui doit changer quelque chose.
+
+00:01:39.190 --> 00:01:42.940
+Les codes en cinq cents disent que le serveur a un problème.
+
+00:01:42.940 --> 00:01:46.340
+Un testeur qui voit un cinq cents ouvre une anomalie,
+
+00:01:46.340 --> 00:01:48.900
+car un serveur ne devrait jamais répondre cela,
+
+00:01:48.900 --> 00:01:51.058
+même à une demande absurde.
+
+00:01:52.058 --> 00:01:55.160
+La bibliothèque s'appelle RequestsLibrary.
+
+00:01:55.160 --> 00:01:57.515
+Elle fait déjà partie de notre installation.
+
+00:01:58.115 --> 00:02:02.620
+Avant les tests, on crée une session, c'est-à-dire un raccourci nommé boutique,
+
+00:02:02.620 --> 00:02:04.720
+qui garde l'adresse du serveur.
+
+00:02:04.720 --> 00:02:06.163
+À la fin, on la ferme.
+
+00:02:06.763 --> 00:02:08.720
+GET est la demande de lecture.
+
+00:02:08.720 --> 00:02:11.963
+On donne la session, le chemin, et le code attendu,
+
+00:02:11.963 --> 00:02:14.740
+deux cents. Si le serveur répond autre chose,
+
+00:02:14.740 --> 00:02:16.036
+le test échoue ici.
+
+00:02:16.636 --> 00:02:20.420
+La méthode json transforme le texte reçu en une vraie liste,
+
+00:02:20.420 --> 00:02:22.037
+que Robot sait parcourir.
+
+00:02:22.637 --> 00:02:24.496
+Ensuite on vérifie le contenu.
+
+00:02:24.496 --> 00:02:27.340
+Quatre produits, le premier s'appelle Clavier,
+
+00:02:27.340 --> 00:02:30.380
+et son prix est de quarante-neuf virgule neuf.
+
+00:02:30.380 --> 00:02:33.440
+Un code deux cents avec une liste vide serait un défaut,
+
+00:02:33.440 --> 00:02:34.869
+et ce test le verrait.
+
+00:02:35.869 --> 00:02:38.356
+Pour envoyer des données, on utilise POST.
+
+00:02:38.956 --> 00:02:41.560
+On prépare d'abord le corps de la demande,
+
+00:02:41.560 --> 00:02:44.346
+un dictionnaire avec l'e-mail et le mot de passe.
+
+00:02:44.946 --> 00:02:49.100
+On l'envoie, avec l'argument json, qui s'occupe de la mise en forme.
+
+00:02:49.100 --> 00:02:51.847
+Le serveur accepte, et le champ ok vaut vrai.
+
+00:02:52.447 --> 00:02:55.020
+Le deuxième test envoie un mauvais mot de passe.
+
+00:02:55.020 --> 00:02:58.520
+Et regarde bien le code attendu, quatre cent un.
+
+00:02:58.520 --> 00:03:01.000
+Ici, le refus est la bonne réponse.
+
+00:03:01.000 --> 00:03:04.300
+Un test négatif ne cherche pas à casser l'application,
+
+00:03:04.300 --> 00:03:06.399
+il vérifie qu'elle dit non quand il le faut.
+
+00:03:07.399 --> 00:03:10.160
+Que se passe-t-il si quelqu'un envoie n'importe quoi ?
+
+00:03:10.160 --> 00:03:12.720
+L'argument data envoie le texte tel quel,
+
+00:03:12.720 --> 00:03:16.340
+sans le transformer. Le serveur doit répondre quatre cents,
+
+00:03:16.340 --> 00:03:18.025
+avec un message clair.
+
+00:03:18.625 --> 00:03:22.580
+Et une adresse qui n'existe pas doit répondre quatre cent quatre.
+
+00:03:22.580 --> 00:03:25.280
+Ces deux tests prennent quelques millisecondes.
+
+00:03:25.280 --> 00:03:27.540
+Ils protègent contre un défaut fréquent,
+
+00:03:27.540 --> 00:03:31.047
+un serveur qui s'effondre dès que la demande n'est pas parfaite.
+
+00:03:32.047 --> 00:03:35.000
+Voici une exécution réelle, avec les durées,
+
+00:03:35.000 --> 00:03:37.530
+que j'ai légèrement raccourcie à l'affichage.
+
+00:03:38.130 --> 00:03:42.120
+Quatre tests répondent en trois ou quatre millièmes de seconde.
+
+00:03:42.120 --> 00:03:45.400
+Un test dans un navigateur se compte en secondes.
+
+00:03:45.400 --> 00:03:48.816
+Avec le même temps, tu peux donc vérifier beaucoup plus de cas.
+
+00:03:49.416 --> 00:03:52.840
+Le premier test est plus lent, plus de deux secondes.
+
+00:03:52.840 --> 00:03:57.120
+Il ouvre la première connexion, et la liste des produits a un retard volontaire.
+
+00:03:57.120 --> 00:04:00.720
+Un chiffre surprenant mérite toujours une explication,
+
+00:04:00.720 --> 00:04:02.076
+pas un haussement d'épaules.
+
+00:04:03.076 --> 00:04:07.880
+Première erreur, on envoie un mauvais mot de passe sans préciser le code attendu.
+
+00:04:07.880 --> 00:04:13.160
+Par défaut, RequestsLibrary considère qu'un code en quatre cents est un échec.
+
+00:04:13.160 --> 00:04:15.860
+Si ce refus est la bonne réponse, il faut le dire,
+
+00:04:15.860 --> 00:04:17.776
+avec expected status.
+
+00:04:18.376 --> 00:04:20.820
+Deuxième erreur, tu la reconnais.
+
+00:04:20.820 --> 00:04:23.560
+Le prix est un nombre à virgule, float en anglais,
+
+00:04:23.560 --> 00:04:25.370
+et on le compare avec un texte.
+
+00:04:25.370 --> 00:04:28.470
+C'est la même énigme que cinq et cinq.
+
+00:04:28.470 --> 00:04:30.925
+On la règle avec la comparaison de nombres.
+
+00:04:31.925 --> 00:04:34.450
+Un test d'API complet pose quatre questions,
+
+00:04:34.450 --> 00:04:35.703
+dans cet ordre.
+
+00:04:36.303 --> 00:04:37.730
+Est-ce que le code est le bon ?
+
+00:04:37.730 --> 00:04:39.902
+C'est le minimum, et ce n'est pas suffisant.
+
+00:04:40.502 --> 00:04:42.350
+Est-ce que la forme est correcte ?
+
+00:04:42.350 --> 00:04:45.004
+Les champs sont présents, et chacun a le bon type.
+
+00:04:45.604 --> 00:04:48.390
+Est-ce que les valeurs respectent la règle métier ?
+
+00:04:48.390 --> 00:04:51.863
+Un prix négatif a une forme parfaite, et il est pourtant faux.
+
+00:04:52.463 --> 00:04:54.190
+Et est-ce que l'effet est réel ?
+
+00:04:54.190 --> 00:04:57.350
+Si le serveur dit que la commande est créée,
+
+00:04:57.350 --> 00:04:59.370
+relis-la avec une deuxième demande.
+
+00:04:59.370 --> 00:05:02.632
+Un serveur peut répondre oui et n'avoir rien enregistré.
+
+00:05:03.632 --> 00:05:05.970
+Voici un test qui contrôle tous les produits,
+
+00:05:05.970 --> 00:05:07.621
+et pas seulement le premier.
+
+00:05:08.221 --> 00:05:10.795
+La boucle passe sur chaque élément de la liste.
+
+00:05:11.395 --> 00:05:15.230
+Pour chacun, l'identifiant existe, le nom n'est pas vide,
+
+00:05:15.230 --> 00:05:18.188
+le prix est positif et le stock n'est pas négatif.
+
+00:05:18.188 --> 00:05:21.865
+Zéro est autorisé pour le stock, c'est notre casque épuisé.
+
+00:05:22.465 --> 00:05:25.490
+Ce test ne connaît aucun produit par son nom.
+
+00:05:25.490 --> 00:05:29.130
+Le jour où le catalogue change, il reste valable.
+
+00:05:29.130 --> 00:05:31.825
+Il vérifie une règle, pas une photo des données.
+
+00:05:32.825 --> 00:05:37.815
+C'est ici que Robot montre sa force, mélanger deux techniques dans un seul test.
+
+00:05:38.415 --> 00:05:41.725
+On demande la liste à l'API, et on garde seulement les noms.
+
+00:05:42.325 --> 00:05:45.036
+On ouvre la page, et on lit les titres affichés.
+
+00:05:45.637 --> 00:05:49.050
+Puis on compare les deux listes, contenu et ordre.
+
+00:05:49.050 --> 00:05:52.190
+Si la page oublie un produit, ou si elle les mélange,
+
+00:05:52.190 --> 00:05:55.010
+on le voit. Garde peu de tests de ce genre,
+
+00:05:55.010 --> 00:05:57.768
+un ou deux suffisent pour surveiller le lien entre les deux.
+
+00:05:58.768 --> 00:06:00.730
+Notre boutique est simple.
+
+00:06:00.730 --> 00:06:05.320
+Dans une entreprise, quatre réglages reviennent toujours au moment de créer la session.
+
+00:06:05.920 --> 00:06:08.350
+Le délai maximal, timeout.
+
+00:06:08.350 --> 00:06:11.917
+Sans lui, un serveur muet bloque ta série de tests toute la nuit.
+
+00:06:12.517 --> 00:06:14.897
+Le contrôle du certificat, verify.
+
+00:06:14.897 --> 00:06:19.850
+RequestsLibrary ne le fait pas par défaut à la création de la session,
+
+00:06:19.850 --> 00:06:20.811
+alors active-le.
+
+00:06:21.411 --> 00:06:24.850
+Les en-têtes, headers. C'est là que l'on place le jeton,
+
+00:06:24.850 --> 00:06:26.850
+donc la preuve d'identité.
+
+00:06:26.850 --> 00:06:28.870
+Il vient d'une variable de type Secret,
+
+00:06:28.870 --> 00:06:30.694
+jamais du fichier de test.
+
+00:06:31.294 --> 00:06:35.910
+Et des données uniques. Si deux tests créent un client avec le même e-mail,
+
+00:06:35.910 --> 00:06:39.110
+le second échouera, et il accusera l'application à tort.
+
+00:06:39.110 --> 00:06:42.226
+Ajoute l'heure ou un nombre au hasard dans la valeur.
+
+00:06:43.226 --> 00:06:45.310
+Dernière question du module.
+
+00:06:45.310 --> 00:06:47.990
+Que voit le client quand le serveur est en panne ?
+
+00:06:47.990 --> 00:06:53.042
+C'est une vraie question de qualité, et on ne peut pas attendre une panne réelle pour y répondre.
+
+00:06:53.642 --> 00:06:57.610
+L'astuce consiste à remplacer la réponse dans le navigateur.
+
+00:06:57.610 --> 00:07:01.050
+La page demande ses produits, et reçoit une erreur cinq cents,
+
+00:07:01.050 --> 00:07:04.190
+fabriquée par le test. Le serveur, lui,
+
+00:07:04.190 --> 00:07:08.342
+ne sait même pas qu'on lui a parlé, donc les autres tests ne sont pas dérangés.
+
+00:07:09.342 --> 00:07:11.910
+La panne est posée avant d'ouvrir la page.
+
+00:07:11.910 --> 00:07:15.668
+Après, il serait trop tard, la vraie réponse serait déjà arrivée.
+
+00:07:16.268 --> 00:07:20.113
+On ouvre la page, on attend l'alerte, et on vérifie son texte.
+
+00:07:20.713 --> 00:07:23.090
+Et on retire la panne dans le nettoyage,
+
+00:07:23.090 --> 00:07:28.210
+même si le test échoue. Le mot-clé qui simule la panne est écrit en Python.
+
+00:07:28.210 --> 00:07:30.317
+On ouvrira ce capot dans deux modules.
+
+00:07:31.317 --> 00:07:33.124
+Et voici le résultat à l'écran.
+
+00:07:33.724 --> 00:07:36.142
+Le client lit un message compréhensible,
+
+00:07:36.142 --> 00:07:41.470
+produits indisponibles, au lieu d'une page blanche ou d'une liste qui charge sans fin.
+
+00:07:41.470 --> 00:07:44.010
+Ce test juge la page, pas le serveur.
+
+00:07:44.010 --> 00:07:45.910
+Il répond à une question simple.
+
+00:07:45.910 --> 00:07:48.468
+Quand ça va mal, est-ce qu'on le dit correctement ?
+
+00:07:49.468 --> 00:07:53.110
+Un exercice de conception, sur une API imaginaire.
+
+00:07:53.110 --> 00:07:55.310
+Pas besoin de code, une feuille suffit.
+
+00:07:55.310 --> 00:07:59.616
+Pense au cas normal, aux oublis, aux valeurs étranges et aux répétitions.
+
+00:08:00.216 --> 00:08:02.863
+Mets en pause, écris ta liste, puis compare.
+
+00:08:07.863 --> 00:08:08.965
+Voici mes cas.
+
+00:08:09.565 --> 00:08:13.016
+Deux cas acceptés, avec et sans la valeur facultative.
+
+00:08:13.616 --> 00:08:17.010
+Deux cas refusés, le nom absent et le nom vide.
+
+00:08:17.010 --> 00:08:20.742
+Ce ne sont pas les mêmes, et beaucoup d'applications n'en gèrent qu'un seul.
+
+00:08:21.342 --> 00:08:24.641
+Un corps illisible, comme nous l'avons fait pour la connexion.
+
+00:08:25.241 --> 00:08:27.790
+Un double envoi. Faut-il créer deux clients,
+
+00:08:27.790 --> 00:08:31.210
+ou refuser le second ? Le testeur ne décide pas,
+
+00:08:31.210 --> 00:08:33.210
+il pose la question au métier.
+
+00:08:33.210 --> 00:08:35.048
+C'est souvent là qu'il apporte le plus.
+
+00:08:35.648 --> 00:08:38.010
+Et la preuve, on relit le client créé.
+
+00:08:38.010 --> 00:08:39.552
+Le code seul ne suffit pas.
+
+00:08:40.552 --> 00:08:42.830
+Question. Ton test envoie un mauvais mot de passe,
+
+00:08:42.830 --> 00:08:45.810
+et il échoue avec une erreur quatre cent un.
+
+00:08:45.810 --> 00:08:48.690
+Que fais-tu ? Réponse A, j'ouvre une anomalie.
+
+00:08:48.690 --> 00:08:52.190
+Réponse B, je déclare que quatre cent un est le code attendu.
+
+00:08:52.190 --> 00:08:54.303
+Réponse C, je mets le bon mot de passe.
+
+00:08:54.903 --> 00:08:58.248
+Demande-toi quelle est la bonne réponse du serveur dans ce cas.
+
+00:09:04.848 --> 00:09:08.630
+C'est la réponse B. Le serveur a bien fait son travail,
+
+00:09:08.630 --> 00:09:12.010
+il a refusé. C'est le test qui ne l'avait pas prévu.
+
+00:09:12.010 --> 00:09:15.290
+Ouvrir une anomalie ferait perdre du temps à l'équipe.
+
+00:09:15.290 --> 00:09:19.031
+Et mettre le bon mot de passe ferait disparaître le test négatif.
+
+00:09:20.031 --> 00:09:21.026
+On résume.
+
+00:09:21.626 --> 00:09:26.004
+Vérifie les règles avec l'API, et garde la page pour ce que voit le client.
+
+00:09:26.604 --> 00:09:29.070
+Ne t'arrête jamais au code de réponse,
+
+00:09:29.070 --> 00:09:31.059
+regarde aussi ce qui a vraiment changé.
+
+00:09:31.659 --> 00:09:34.797
+Et n'oublie pas les refus, ils protègent ton application.
+
+00:09:35.397 --> 00:09:39.270
+Dans le prochain module, on multiplie les cas sans multiplier les tests,
+
+00:09:39.270 --> 00:09:41.578
+grâce aux données. À tout de suite.

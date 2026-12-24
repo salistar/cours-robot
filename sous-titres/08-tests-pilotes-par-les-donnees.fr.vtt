@@ -1,0 +1,565 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.920
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:03.920 --> 00:00:06.560
+Un formulaire, vingt valeurs à essayer.
+
+00:00:06.560 --> 00:00:07.900
+Vas-tu écrire vingt tests ?
+
+00:00:07.900 --> 00:00:11.440
+Non. Tu vas écrire un scénario, et une liste de valeurs.
+
+00:00:11.440 --> 00:00:14.320
+C'est ce qu'on appelle les tests pilotés par les données.
+
+00:00:14.320 --> 00:00:17.400
+Et tu verras que le plus difficile n'est pas la syntaxe.
+
+00:00:17.400 --> 00:00:19.294
+C'est de choisir les bonnes valeurs.
+
+00:00:20.294 --> 00:00:25.171
+Partons d'un besoin réel. La connexion doit être refusée dans quatre situations.
+
+00:00:25.171 --> 00:00:28.080
+Mot de passe faux, mot de passe sans majuscule,
+
+00:00:28.080 --> 00:00:29.928
+compte inconnu, espace en trop.
+
+00:00:30.528 --> 00:00:34.580
+La première idée est de copier le test et de changer une valeur.
+
+00:00:34.580 --> 00:00:37.660
+Cela marche. Mais au premier changement de la page,
+
+00:00:37.660 --> 00:00:40.440
+tu corriges quatre fois, et à la quatrième fois,
+
+00:00:40.440 --> 00:00:42.415
+tu es fatigué et tu fais une erreur.
+
+00:00:43.015 --> 00:00:45.360
+La deuxième idée est de séparer.
+
+00:00:45.360 --> 00:00:47.780
+D'un côté, le scénario, ce que l'on fait.
+
+00:00:47.780 --> 00:00:50.260
+De l'autre, les valeurs, avec quoi on le fait.
+
+00:00:50.260 --> 00:00:52.420
+Un nouveau cas ne coûte plus qu'une ligne,
+
+00:00:52.420 --> 00:00:54.747
+et un testeur débutant peut l'ajouter.
+
+00:00:55.747 --> 00:00:58.240
+À gauche, les données. Chaque ligne porte un nom,
+
+00:00:58.240 --> 00:01:00.547
+et ce nom raconte pourquoi elle existe.
+
+00:01:01.147 --> 00:01:04.500
+Au centre, un seul mot-clé, qu'on appelle un modèle,
+
+00:01:04.500 --> 00:01:08.313
+en anglais template. Il reçoit les valeurs et déroule le scénario.
+
+00:01:08.913 --> 00:01:11.220
+À droite, un résultat pour chaque ligne.
+
+00:01:11.220 --> 00:01:14.660
+C'est essentiel. Si une seule donnée pose problème,
+
+00:01:14.660 --> 00:01:16.476
+on veut savoir laquelle, sans fouiller.
+
+00:01:17.476 --> 00:01:19.680
+Tout se joue dans cette ligne des réglages,
+
+00:01:19.680 --> 00:01:23.540
+Test Template. Elle dit à Robot, pour chaque test de ce fichier,
+
+00:01:23.540 --> 00:01:24.725
+appelle ce mot-clé.
+
+00:01:25.325 --> 00:01:27.820
+Les tests ne contiennent donc plus d'étapes,
+
+00:01:27.820 --> 00:01:30.620
+seulement des valeurs. On dirait un tableau.
+
+00:01:30.620 --> 00:01:34.120
+Le nom du cas à gauche, puis l'e-mail et le mot de passe.
+
+00:01:34.120 --> 00:01:36.401
+Les titres de colonnes sont là pour nous,
+
+00:01:36.401 --> 00:01:37.392
+Robot les ignore.
+
+00:01:37.992 --> 00:01:40.920
+Regarde le dernier cas, l'espace en trop.
+
+00:01:40.920 --> 00:01:43.300
+Sans la variable space, on ne verrait rien,
+
+00:01:43.300 --> 00:01:46.200
+et Robot supprimerait cet espace en fin de ligne.
+
+00:01:46.800 --> 00:01:49.800
+Et voici le modèle, un mot-clé tout à fait ordinaire,
+
+00:01:49.800 --> 00:01:51.494
+avec ses deux arguments.
+
+00:01:52.494 --> 00:01:56.143
+On lance le fichier, et on obtient quatre tests, pas un seul.
+
+00:01:56.743 --> 00:01:59.460
+Chaque ligne de données a son propre résultat,
+
+00:01:59.460 --> 00:02:01.920
+dans la console comme dans le rapport.
+
+00:02:01.920 --> 00:02:06.639
+Et le panier est vidé avant chacune, car la préparation s'applique à chaque test.
+
+00:02:07.239 --> 00:02:09.388
+Ces quatre refus sont tous attendus.
+
+00:02:09.388 --> 00:02:13.200
+Remarque que l'espace en trop est refusé par notre boutique.
+
+00:02:13.200 --> 00:02:18.340
+Est-ce que c'est bien ? Certaines applications suppriment cet espace pour aider le client.
+
+00:02:18.340 --> 00:02:20.424
+Encore une question à poser au métier.
+
+00:02:21.424 --> 00:02:22.872
+Maintenant, le vrai sujet.
+
+00:02:22.872 --> 00:02:25.140
+Quelles valeurs mettre dans le tableau ?
+
+00:02:25.140 --> 00:02:26.573
+On ne peut pas tout essayer.
+
+00:02:27.173 --> 00:02:30.939
+Imagine une inscription ouverte de dix-huit à soixante-cinq ans.
+
+00:02:30.939 --> 00:02:34.420
+Tester trente, trente et un et trente-deux n'apporte rien,
+
+00:02:34.420 --> 00:02:36.380
+ces âges suivent la même règle.
+
+00:02:36.380 --> 00:02:38.620
+En revanche, les erreurs se cachent au bord.
+
+00:02:38.620 --> 00:02:42.800
+Un développeur écrit supérieur au lieu de supérieur ou égal,
+
+00:02:42.800 --> 00:02:45.713
+et tous ceux qui ont exactement dix-huit ans sont refusés.
+
+00:02:46.713 --> 00:02:49.335
+Dessine toujours les zones avant d'écrire les cas.
+
+00:02:49.935 --> 00:02:51.900
+Une zone refusée, en dessous.
+
+00:02:51.900 --> 00:02:54.897
+On teste dix-sept, la valeur la plus proche du bord.
+
+00:02:55.497 --> 00:02:58.688
+Une zone acceptée. On teste ses deux extrémités,
+
+00:02:58.688 --> 00:03:00.381
+dix-huit et soixante-cinq.
+
+00:03:00.981 --> 00:03:04.588
+Et une deuxième zone refusée, à partir de soixante-six.
+
+00:03:05.188 --> 00:03:08.860
+Quatre valeurs bien choisies valent mieux que quarante au hasard.
+
+00:03:08.860 --> 00:03:11.420
+Tu peux ajouter quelques valeurs étranges,
+
+00:03:11.420 --> 00:03:14.340
+comme zéro, un nombre négatif ou un texte vide,
+
+00:03:14.340 --> 00:03:16.962
+si l'application permet de les saisir.
+
+00:03:17.962 --> 00:03:20.280
+Les quatre cas tiennent en quatre lignes.
+
+00:03:20.280 --> 00:03:22.300
+Et leurs noms expliquent le choix.
+
+00:03:22.300 --> 00:03:25.280
+Juste sous le minimum, âge minimum.
+
+00:03:25.280 --> 00:03:28.962
+Celui qui relit comprend la règle sans ouvrir la spécification.
+
+00:03:29.562 --> 00:03:32.540
+L'âge est converti en nombre entier à l'arrivée.
+
+00:03:32.540 --> 00:03:35.320
+Si quelqu'un écrit un texte dans la colonne,
+
+00:03:35.320 --> 00:03:36.661
+l'erreur est immédiate.
+
+00:03:37.261 --> 00:03:39.860
+Attention, ici le mot-clé simule la règle,
+
+00:03:39.860 --> 00:03:42.960
+pour que l'exemple tourne seul sur ta machine.
+
+00:03:42.960 --> 00:03:46.620
+Dans ton projet, remplace cette ligne par un appel à l'API.
+
+00:03:46.620 --> 00:03:50.782
+Un test qui recopie la règle de l'application recopie aussi ses défauts.
+
+00:03:51.782 --> 00:03:54.479
+Il existe deux façons de brancher un modèle.
+
+00:03:55.079 --> 00:03:58.200
+Dans les réglages du fichier, chaque ligne devient un test,
+
+00:03:58.200 --> 00:04:01.160
+avec son nom, ses tags et son résultat.
+
+00:04:01.160 --> 00:04:03.524
+C'est ma préférence quand les cas comptent vraiment.
+
+00:04:04.124 --> 00:04:08.460
+Dans un test, entre crochets, toutes les lignes forment un seul test.
+
+00:04:08.460 --> 00:04:12.740
+Il échoue si une ligne échoue, mais les autres lignes s'exécutent quand même.
+
+00:04:12.740 --> 00:04:14.760
+C'est bien pour de petites variations,
+
+00:04:14.760 --> 00:04:17.402
+par exemple quatre recherches dans la même page.
+
+00:04:18.402 --> 00:04:21.520
+Voici un bon usage de cette deuxième forme,
+
+00:04:21.520 --> 00:04:23.178
+la recherche dans la boutique.
+
+00:04:23.778 --> 00:04:26.900
+En majuscules, les trois premières lettres de clavier.
+
+00:04:26.900 --> 00:04:29.057
+La recherche doit ignorer la casse.
+
+00:04:29.657 --> 00:04:33.340
+La lettre s donne deux produits, la souris et le casque.
+
+00:04:33.340 --> 00:04:37.500
+Tu l'avais vu ? C'est en préparant ses données que l'on découvre ce que fait vraiment
+
+00:04:37.500 --> 00:04:38.411
+l'application.
+
+00:04:39.011 --> 00:04:41.480
+Un mot avec un accent, puis un champ vide,
+
+00:04:41.480 --> 00:04:43.640
+qui doit montrer les quatre produits.
+
+00:04:43.640 --> 00:04:46.916
+Des valeurs différentes, et chacune a une raison d'être là.
+
+00:04:47.916 --> 00:04:51.260
+Quand les cas deviennent nombreux, ou quand quelqu'un d'autre les prépare,
+
+00:04:51.260 --> 00:04:55.980
+on les sort du code. Un fichier CSV est un tableau en format texte,
+
+00:04:55.980 --> 00:04:59.024
+avec un séparateur, ici le point-virgule.
+
+00:04:59.024 --> 00:05:00.225
+Excel sait l'ouvrir.
+
+00:05:00.825 --> 00:05:03.050
+La première ligne donne le nom des colonnes.
+
+00:05:03.651 --> 00:05:05.540
+Ensuite, un cas par ligne.
+
+00:05:05.540 --> 00:05:08.200
+La première colonne décrit le cas avec des mots.
+
+00:05:08.200 --> 00:05:12.817
+Ne la supprime jamais, car c'est elle qui rendra le message d'erreur compréhensible.
+
+00:05:13.417 --> 00:05:17.040
+Le dernier cas a une colonne vide, entre deux points-virgules.
+
+00:05:17.040 --> 00:05:18.522
+C'est le mot de passe vide.
+
+00:05:19.522 --> 00:05:23.040
+La lecture du fichier est faite par un petit mot-clé Python,
+
+00:05:23.040 --> 00:05:25.580
+que nous écrirons au prochain module.
+
+00:05:25.580 --> 00:05:27.845
+Il rend une liste, une fiche par ligne.
+
+00:05:28.445 --> 00:05:31.520
+Dans le test, on combine le modèle et une boucle.
+
+00:05:31.520 --> 00:05:34.881
+À chaque tour, les valeurs d'une ligne partent vers le modèle.
+
+00:05:35.481 --> 00:05:38.840
+Le modèle envoie la demande et contrôle le code.
+
+00:05:38.840 --> 00:05:42.560
+Regarde le dernier argument, m s g, pour message.
+
+00:05:42.560 --> 00:05:44.220
+On y met la description du cas.
+
+00:05:44.220 --> 00:05:46.335
+Tu vas voir pourquoi c'est précieux.
+
+00:05:47.335 --> 00:05:51.297
+J'ai préparé un second fichier, avec deux valeurs attendues fausses.
+
+00:05:51.897 --> 00:05:55.000
+Plusieurs échecs sont arrivés, dit Robot.
+
+00:05:55.000 --> 00:05:56.880
+Il n'a pas abandonné au premier.
+
+00:05:56.880 --> 00:05:58.900
+C'est le modèle qui permet cela.
+
+00:05:58.900 --> 00:06:02.000
+Une boucle ordinaire s'arrêterait à la première erreur,
+
+00:06:02.000 --> 00:06:04.174
+et tu découvrirais les défauts un par un.
+
+00:06:04.774 --> 00:06:08.220
+Le premier message nomme le cas, mot de passe faux.
+
+00:06:08.220 --> 00:06:11.360
+Le serveur a répondu quatre cent un, on attendait deux cents.
+
+00:06:11.360 --> 00:06:14.708
+Attention à l'ordre, le code reçu vient d'abord.
+
+00:06:15.308 --> 00:06:17.140
+Le second nomme l'autre cas.
+
+00:06:17.140 --> 00:06:19.320
+Sans la description, tu aurais deux nombres,
+
+00:06:19.320 --> 00:06:22.413
+et aucun moyen de savoir de quelle ligne ils viennent.
+
+00:06:23.413 --> 00:06:25.640
+Faut-il toujours un fichier séparé ?
+
+00:06:25.640 --> 00:06:28.340
+Non. Pour quelques cas, garde-les dans le test.
+
+00:06:28.340 --> 00:06:31.190
+On lit tout au même endroit, c'est plus confortable.
+
+00:06:31.790 --> 00:06:34.420
+Si une personne du métier prépare les cas,
+
+00:06:34.420 --> 00:06:38.100
+donne-lui un fichier CSV. Elle travaille dans son tableur,
+
+00:06:38.100 --> 00:06:40.276
+et elle n'a pas besoin de connaître Robot.
+
+00:06:40.876 --> 00:06:45.080
+Et si les cas sont calculés, par exemple toutes les dates d'un mois,
+
+00:06:45.080 --> 00:06:49.051
+une petite fonction Python les fabrique mieux qu'un fichier de trente lignes.
+
+00:06:50.051 --> 00:06:53.740
+Parfois, les données se lisent mieux dans une phrase que dans un tableau.
+
+00:06:53.740 --> 00:06:57.102
+C'est le style Gherkin, étant donné, quand, alors.
+
+00:06:57.702 --> 00:07:01.360
+Une situation de départ, une action, un résultat.
+
+00:07:01.360 --> 00:07:04.326
+Les valeurs sont entre guillemets, au milieu de la phrase.
+
+00:07:04.926 --> 00:07:09.020
+Derrière chaque phrase, il y a un mot-clé avec un argument intégré,
+
+00:07:09.020 --> 00:07:10.426
+comme au cinquième module.
+
+00:07:11.026 --> 00:07:15.120
+Utilise ce style si des personnes du métier lisent vraiment tes tests.
+
+00:07:15.120 --> 00:07:17.580
+Sinon, il ajoute une couche à maintenir,
+
+00:07:17.580 --> 00:07:19.190
+sans rien apporter de plus.
+
+00:07:20.190 --> 00:07:22.180
+Les données ont leurs propres pièges.
+
+00:07:22.180 --> 00:07:23.331
+J'en retiens quatre.
+
+00:07:23.931 --> 00:07:27.340
+La quantité. Deux cents lignes ne sont pas une preuve de qualité.
+
+00:07:27.340 --> 00:07:29.904
+Si trente lignes suivent la même règle,
+
+00:07:29.904 --> 00:07:31.088
+garde-en une ou deux.
+
+00:07:31.688 --> 00:07:36.360
+Le partage. Deux tests qui modifient le même compte finiront par se gêner,
+
+00:07:36.360 --> 00:07:38.567
+surtout quand on les lancera en parallèle.
+
+00:07:39.167 --> 00:07:42.400
+L'abandon. Un fichier de données fait partie du code.
+
+00:07:42.400 --> 00:07:45.044
+Il va dans Git, et il est relu comme le reste.
+
+00:07:45.644 --> 00:07:48.800
+Et le plus grave, copier des données de production.
+
+00:07:48.800 --> 00:07:53.880
+Un nom, une adresse, un numéro de carte n'ont rien à faire dans un projet de tests.
+
+00:07:53.880 --> 00:07:55.621
+Invente tes données, toujours.
+
+00:07:56.621 --> 00:08:00.040
+À toi, avec une règle inventée pour l'exercice.
+
+00:08:00.040 --> 00:08:01.860
+Cherche les bords de chaque zone.
+
+00:08:01.860 --> 00:08:06.900
+Attention, on parle d'argent, donc la valeur juste en dessous de cinquante euros n'est
+
+00:08:06.900 --> 00:08:07.919
+pas quarante-neuf.
+
+00:08:08.519 --> 00:08:10.860
+Mets la vidéo en pause, dessine tes zones,
+
+00:08:10.860 --> 00:08:12.595
+et donne un nom à chaque ligne.
+
+00:08:17.595 --> 00:08:21.525
+Trois zones, donc deux frontières, et deux valeurs autour de chacune.
+
+00:08:22.125 --> 00:08:26.660
+Autour de cinquante euros, un centime de moins et la valeur exacte.
+
+00:08:26.660 --> 00:08:29.409
+Le plus petit pas possible est le centime, pas l'euro.
+
+00:08:30.009 --> 00:08:34.480
+Autour de deux cents euros, la valeur exacte et un centime de plus.
+
+00:08:34.480 --> 00:08:38.020
+Le mot inclus, dans la règle, est la clé de l'exercice.
+
+00:08:38.020 --> 00:08:42.085
+S'il avait manqué, il aurait fallu poser la question avant d'écrire le test.
+
+00:08:43.085 --> 00:08:45.240
+Question. Un fichier contient dix cas,
+
+00:08:45.240 --> 00:08:48.816
+et tu veux voir tous les échecs dès la première exécution.
+
+00:08:48.816 --> 00:08:50.020
+Quelle solution choisis-tu ?
+
+00:08:50.020 --> 00:08:52.280
+Réponse A, une boucle ordinaire.
+
+00:08:52.280 --> 00:08:54.960
+Réponse B, un modèle qui reçoit chaque ligne.
+
+00:08:54.960 --> 00:08:57.530
+Réponse C, dix exécutions, une par ligne.
+
+00:08:58.130 --> 00:09:01.561
+Souviens-toi de la sortie avec les deux échecs numérotés.
+
+00:09:08.161 --> 00:09:13.740
+C'est la réponse B. Avec un modèle, les lignes suivantes continuent après un échec.
+
+00:09:13.740 --> 00:09:15.800
+La boucle ordinaire s'arrête au premier.
+
+00:09:15.800 --> 00:09:18.580
+Et dix exécutions donneraient dix rapports,
+
+00:09:18.580 --> 00:09:21.415
+donc beaucoup de travail pour la même information.
+
+00:09:22.415 --> 00:09:23.410
+On résume.
+
+00:09:24.010 --> 00:09:28.590
+Sépare le scénario et les valeurs, et ajouter un cas devient presque gratuit.
+
+00:09:29.190 --> 00:09:31.560
+Choisis tes valeurs avec un dessin des zones,
+
+00:09:31.560 --> 00:09:32.411
+pas au hasard.
+
+00:09:33.011 --> 00:09:34.920
+Et donne toujours un nom à chaque ligne,
+
+00:09:34.920 --> 00:09:37.350
+pour toi et pour celui qui lira l'échec.
+
+00:09:37.950 --> 00:09:41.320
+Dans le prochain module, on ouvre enfin le capot.
+
+00:09:41.320 --> 00:09:43.360
+On écrit nos propres mots-clés en Python,
+
+00:09:43.360 --> 00:09:46.300
+et tu verras que c'est plus simple que tu ne le crois.
+
+00:09:46.300 --> 00:09:47.414
+À tout de suite.

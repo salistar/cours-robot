@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.120
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.120 --> 00:00:06.900
+Nous avons un site, des mots-clés et des ressources.
+
+00:00:06.900 --> 00:00:09.420
+On assemble tout, dans un vrai navigateur.
+
+00:00:09.420 --> 00:00:13.820
+Ce module répond à deux questions qui décident de la solidité de tes tests web.
+
+00:00:13.820 --> 00:00:15.840
+Comment désigner un élément de la page ?
+
+00:00:15.840 --> 00:00:17.514
+Et combien de temps l'attendre ?
+
+00:00:18.514 --> 00:00:22.993
+Avant d'écrire, comprends bien ce qui se passe quand ton test clique sur un bouton.
+
+00:00:23.593 --> 00:00:26.540
+SeleniumLibrary demande à Chrome de cliquer.
+
+00:00:26.540 --> 00:00:28.660
+Chrome envoie le formulaire au site.
+
+00:00:28.660 --> 00:00:31.140
+Et le mot-clé rend la main tout de suite,
+
+00:00:31.140 --> 00:00:32.582
+dès que le clic est fait.
+
+00:00:33.182 --> 00:00:35.820
+Le site, lui, n'a pas encore répondu.
+
+00:00:35.820 --> 00:00:38.960
+Si ton test vérifie le résultat immédiatement,
+
+00:00:38.960 --> 00:00:41.380
+il regarde une page qui n'a pas changé.
+
+00:00:41.380 --> 00:00:44.920
+Beaucoup de tests web instables viennent de ce petit décalage.
+
+00:00:44.920 --> 00:00:48.799
+Garde cette image, elle va nous servir pendant tout le module.
+
+00:00:49.799 --> 00:00:52.400
+Première question, comment désigner un élément ?
+
+00:00:52.400 --> 00:00:55.128
+Avec un sélecteur, en anglais locator.
+
+00:00:55.128 --> 00:00:56.460
+Tous ne se valent pas.
+
+00:00:57.060 --> 00:00:59.780
+Un identifiant est unique dans la page.
+
+00:00:59.780 --> 00:01:02.520
+S'il existe et s'il est stable, c'est le meilleur choix.
+
+00:01:03.120 --> 00:01:07.860
+Sinon, demande aux développeurs d'ajouter un attribut réservé aux tests.
+
+00:01:07.860 --> 00:01:11.665
+Cela leur prend une minute, et cela t'en fait gagner des centaines.
+
+00:01:12.266 --> 00:01:17.320
+Le rôle et le texte visible sont proches de ce que perçoit l'utilisateur.
+
+00:01:17.320 --> 00:01:22.141
+Le texte a un défaut, il change avec la langue ou avec une nouvelle formulation.
+
+00:01:22.741 --> 00:01:24.980
+Et tout en bas, la position.
+
+00:01:24.980 --> 00:01:27.360
+Le deuxième bloc, le premier bouton.
+
+00:01:27.360 --> 00:01:29.840
+Quelqu'un ajoute une publicité en haut de la page,
+
+00:01:29.840 --> 00:01:31.530
+et tous tes tests tombent.
+
+00:01:32.530 --> 00:01:34.603
+Voici le cœur de la ressource commune.
+
+00:01:35.203 --> 00:01:40.360
+En important la bibliothèque, on fixe la patience maximale de toutes nos attentes,
+
+00:01:40.360 --> 00:01:41.412
+cinq secondes.
+
+00:01:42.011 --> 00:01:45.840
+On ouvre le navigateur avec une taille de fenêtre fixe.
+
+00:01:45.840 --> 00:01:50.000
+Sans elle, une page peut s'afficher autrement sur la machine d'un collègue,
+
+00:01:50.000 --> 00:01:52.530
+et un bouton peut disparaître dans un menu.
+
+00:01:53.130 --> 00:01:56.760
+Le reste gère le mode sans fenêtre, pour Chrome comme pour Edge.
+
+00:01:57.360 --> 00:02:00.340
+Et ce mot-clé est notre assurance qualité.
+
+00:02:00.340 --> 00:02:03.520
+Le site garde le panier dans la mémoire du navigateur.
+
+00:02:03.520 --> 00:02:07.520
+Avant chaque test, on vide cette mémoire et on recharge la page.
+
+00:02:07.520 --> 00:02:09.416
+Tous les tests partent du même point.
+
+00:02:10.416 --> 00:02:13.880
+Le premier test vérifie que la bonne personne entre.
+
+00:02:13.880 --> 00:02:17.157
+C'est le cas le plus évident, et beaucoup d'équipes s'arrêtent là.
+
+00:02:17.757 --> 00:02:21.520
+Le deuxième vérifie que la mauvaise personne n'entre pas.
+
+00:02:21.520 --> 00:02:24.682
+Pour une page de connexion, c'est au moins aussi important.
+
+00:02:25.282 --> 00:02:27.980
+Le troisième envoie deux champs vides.
+
+00:02:27.980 --> 00:02:30.560
+Ici, ce n'est pas le serveur qui refuse,
+
+00:02:30.560 --> 00:02:33.840
+c'est le navigateur, car les champs sont obligatoires.
+
+00:02:33.840 --> 00:02:35.998
+On contrôle donc chaque champ séparément.
+
+00:02:36.998 --> 00:02:40.475
+On lance ce fichier, avec le site ouvert dans l'autre fenêtre.
+
+00:02:41.075 --> 00:02:45.240
+Trois comportements, trois lignes, trois noms que tout le monde comprend.
+
+00:02:45.240 --> 00:02:48.000
+Si demain la deuxième ligne passe au rouge,
+
+00:02:48.000 --> 00:02:52.552
+tu sais avant même d'ouvrir le journal que le refus de connexion ne fonctionne plus.
+
+00:02:53.152 --> 00:02:56.198
+Et n'oublie pas notre règle du troisième module.
+
+00:02:56.198 --> 00:02:59.360
+Fausse une fois le texte attendu du message de refus,
+
+00:02:59.360 --> 00:03:01.857
+et vérifie que le test s'en aperçoit.
+
+00:03:02.857 --> 00:03:04.747
+Voilà l'écran du deuxième test.
+
+00:03:05.347 --> 00:03:07.400
+Un message rouge apparaît.
+
+00:03:07.400 --> 00:03:10.720
+Notre mot-clé attend cette alerte, compare son texte,
+
+00:03:10.720 --> 00:03:13.374
+puis vérifie que l'adresse de la page n'a pas changé.
+
+00:03:13.974 --> 00:03:16.320
+Regarde le message lui-même.
+
+00:03:16.320 --> 00:03:19.380
+Il ne dit pas si c'est l'e-mail ou le mot de passe qui est faux.
+
+00:03:19.380 --> 00:03:23.400
+C'est volontaire. Dire que l'e-mail existe aiderait un attaquant.
+
+00:03:23.400 --> 00:03:27.114
+Un bon testeur vérifie aussi ce que l'application ne doit pas dire.
+
+00:03:28.114 --> 00:03:31.020
+Deuxième grande question, combien de temps attendre ?
+
+00:03:31.020 --> 00:03:33.200
+La réponse est, juste ce qu'il faut.
+
+00:03:33.200 --> 00:03:34.236
+Ni plus, ni moins.
+
+00:03:34.836 --> 00:03:37.160
+Une attente explicite dit ce que l'on attend,
+
+00:03:37.160 --> 00:03:41.260
+et jusqu'à quand. Si l'élément arrive en deux dixièmes de seconde,
+
+00:03:41.260 --> 00:03:44.440
+le test repart aussitôt. S'il n'arrive jamais,
+
+00:03:44.440 --> 00:03:47.760
+le test échoue après le délai, avec un message clair.
+
+00:03:48.760 --> 00:03:51.620
+Regardons à l'intérieur d'un mot-clé d'attente.
+
+00:03:51.620 --> 00:03:53.119
+C'est une petite boucle.
+
+00:03:53.719 --> 00:03:56.720
+Il regarde la page. Si l'état est atteint,
+
+00:03:56.720 --> 00:04:00.317
+le test continue tout de suite, sans perdre une seule seconde.
+
+00:04:00.917 --> 00:04:03.920
+Sinon, il vérifie l'horloge, fait une pause très courte,
+
+00:04:03.920 --> 00:04:05.201
+et regarde à nouveau.
+
+00:04:05.801 --> 00:04:10.140
+Et si le délai est dépassé, il échoue en disant ce qu'il attendait.
+
+00:04:10.140 --> 00:04:13.300
+Le délai maximal n'est donc pas une durée d'attente.
+
+00:04:13.300 --> 00:04:15.300
+C'est une limite de patience.
+
+00:04:15.300 --> 00:04:18.644
+Tu peux la mettre à dix secondes sans ralentir tes tests verts.
+
+00:04:19.644 --> 00:04:21.780
+Il existe beaucoup de mots-clés d'attente.
+
+00:04:21.780 --> 00:04:24.798
+Ces quatre-là couvrent l'essentiel de tes besoins.
+
+00:04:25.398 --> 00:04:28.020
+Le premier attend qu'un élément soit visible,
+
+00:04:28.020 --> 00:04:30.673
+une alerte, une carte de produit, un menu.
+
+00:04:31.273 --> 00:04:33.980
+Le deuxième attend qu'il disparaisse.
+
+00:04:33.980 --> 00:04:37.445
+C'est ce qu'il faut pour une roue de chargement qui recouvre la page.
+
+00:04:38.045 --> 00:04:41.860
+Le troisième attend un texte dans un élément qui est déjà là.
+
+00:04:41.860 --> 00:04:44.181
+Le message change, l'élément reste.
+
+00:04:44.781 --> 00:04:47.940
+Le quatrième attend une nouvelle adresse.
+
+00:04:47.940 --> 00:04:52.891
+Nous l'utilisons après la connexion, car le site envoie le client vers la page des produits.
+
+00:04:53.891 --> 00:04:56.200
+La démonstration est sans pitié.
+
+00:04:56.200 --> 00:04:58.660
+Deux tests identiques comptent les produits.
+
+00:04:58.660 --> 00:05:02.786
+Le premier regarde tout de suite, le second attend la première carte.
+
+00:05:03.386 --> 00:05:06.860
+Sans attente, zéro produit trouvé au lieu de quatre.
+
+00:05:06.860 --> 00:05:10.460
+La liste arrive environ quatre cents millisecondes après la page,
+
+00:05:10.460 --> 00:05:13.110
+et le test a été plus rapide qu'elle.
+
+00:05:13.710 --> 00:05:15.360
+Avec l'attente, tout va bien.
+
+00:05:15.360 --> 00:05:19.800
+Et sur une machine très lente, le premier test pourrait parfois passer.
+
+00:05:19.800 --> 00:05:22.900
+C'est exactement cela, un test instable.
+
+00:05:22.900 --> 00:05:25.113
+Il change d'avis sans que rien n'ait changé.
+
+00:05:26.113 --> 00:05:29.920
+Beaucoup de débutants règlent ce problème avec le mot-clé Sleep,
+
+00:05:29.920 --> 00:05:30.954
+une pause fixe.
+
+00:05:31.554 --> 00:05:35.260
+Fais le calcul. Deux secondes de pause dans deux cents tests,
+
+00:05:35.260 --> 00:05:38.620
+c'est presque sept minutes perdues, à chaque exécution.
+
+00:05:38.620 --> 00:05:41.360
+Et le jour où le serveur met trois secondes,
+
+00:05:41.360 --> 00:05:42.680
+le test échoue quand même.
+
+00:05:42.680 --> 00:05:46.171
+On perd du temps et de la fiabilité, les deux à la fois.
+
+00:05:46.771 --> 00:05:49.840
+Avec les mots-clés Wait Until, tu attends un fait,
+
+00:05:49.840 --> 00:05:52.520
+pas une durée. Dans un projet sérieux,
+
+00:05:52.520 --> 00:05:57.353
+on interdit Sleep dans les tests, et on peut même le faire vérifier automatiquement.
+
+00:05:58.353 --> 00:06:01.340
+L'attente est rangée dans le mot-clé qui ouvre la page.
+
+00:06:01.340 --> 00:06:03.579
+Ainsi, aucun test ne peut l'oublier.
+
+00:06:04.179 --> 00:06:08.360
+Pour ajouter un produit, on clique sur le bouton qui porte le bon nom,
+
+00:06:08.360 --> 00:06:10.940
+puis on attend le message de confirmation.
+
+00:06:10.940 --> 00:06:13.861
+Chaque action se termine par une preuve qu'elle a marché.
+
+00:06:14.461 --> 00:06:18.540
+Le sélecteur utilise l'étiquette prévue pour les lecteurs d'écran.
+
+00:06:18.540 --> 00:06:22.100
+Elle contient le nom du produit, donc elle désigne le bon bouton,
+
+00:06:22.100 --> 00:06:24.296
+même si l'ordre des produits change.
+
+00:06:24.897 --> 00:06:28.000
+Et pour le casque épuisé, on contrôle deux choses,
+
+00:06:28.000 --> 00:06:30.751
+le bouton est désactivé, et son texte le dit.
+
+00:06:31.751 --> 00:06:34.620
+On remplit le panier avec trois articles.
+
+00:06:34.620 --> 00:06:37.280
+Le mot-clé accepte autant de noms que l'on veut,
+
+00:06:37.280 --> 00:06:39.497
+grâce à l'arobase du module précédent.
+
+00:06:40.097 --> 00:06:42.551
+On vérifie les deux lignes et leurs quantités.
+
+00:06:43.151 --> 00:06:45.820
+Et le total. Il est écrit en dur dans le test,
+
+00:06:45.820 --> 00:06:49.660
+calculé à la main, et le calcul est noté en commentaire.
+
+00:06:49.660 --> 00:06:53.680
+C'est un choix. Si le test refaisait le même calcul que le site,
+
+00:06:53.680 --> 00:06:56.444
+il pourrait faire la même erreur, et ne rien voir.
+
+00:06:57.444 --> 00:07:00.139
+Et voici la page réelle que ce test vérifie.
+
+00:07:00.739 --> 00:07:02.578
+Deux lignes, avec les quantités.
+
+00:07:03.178 --> 00:07:06.560
+Et le total. Compare avec le commentaire du test,
+
+00:07:06.560 --> 00:07:10.300
+le compte est bon. Si un développeur change une règle d'arrondi,
+
+00:07:10.300 --> 00:07:12.907
+c'est ce test qui préviendra l'équipe en premier.
+
+00:07:13.907 --> 00:07:16.460
+Deux messages à savoir distinguer.
+
+00:07:16.460 --> 00:07:18.960
+Ici, not found, introuvable.
+
+00:07:18.960 --> 00:07:21.860
+L'élément n'existe pas dans la page à cet instant.
+
+00:07:21.860 --> 00:07:25.300
+Soit le sélecteur est faux, soit on est sur la mauvaise page,
+
+00:07:25.300 --> 00:07:26.300
+soit il est trop tôt.
+
+00:07:26.900 --> 00:07:29.600
+Et là, not visible after two seconds.
+
+00:07:29.600 --> 00:07:32.620
+On a attendu, mais l'élément n'est jamais apparu.
+
+00:07:32.620 --> 00:07:36.840
+Augmenter le délai ne sert à rien tant que tu n'as pas regardé la capture d'écran.
+
+00:07:36.840 --> 00:07:41.727
+La page affiche peut-être une erreur, et le test a raison de se plaindre.
+
+00:07:42.727 --> 00:07:44.900
+Une question d'entretien classique.
+
+00:07:44.900 --> 00:07:47.660
+Il existe une autre bibliothèque web, Browser,
+
+00:07:47.660 --> 00:07:49.666
+construite sur Playwright.
+
+00:07:50.266 --> 00:07:54.340
+Son grand avantage, c'est l'attente automatique avant chaque action.
+
+00:07:54.340 --> 00:07:56.197
+Tu écris moins d'attentes toi-même.
+
+00:07:56.797 --> 00:08:00.340
+En échange, l'installation demande une étape de plus.
+
+00:08:00.340 --> 00:08:03.620
+C'est pour cela que ce cours utilise SeleniumLibrary,
+
+00:08:03.620 --> 00:08:05.325
+plus simple à installer partout.
+
+00:08:05.925 --> 00:08:08.880
+Pour un projet neuf, étudie Browser sérieusement.
+
+00:08:08.880 --> 00:08:12.660
+Pour une grande suite qui fonctionne déjà avec Selenium,
+
+00:08:12.660 --> 00:08:14.660
+ne migre pas par effet de mode.
+
+00:08:14.660 --> 00:08:17.858
+Les principes de ce module restent valables dans les deux cas.
+
+00:08:18.858 --> 00:08:22.975
+À toi. Un client recharge la page, son panier doit rester intact.
+
+00:08:22.975 --> 00:08:26.540
+Écris ce test avec les mots-clés que nous avons déjà.
+
+00:08:26.540 --> 00:08:29.961
+Tu n'as besoin que d'un seul mot-clé nouveau, Reload Page.
+
+00:08:30.561 --> 00:08:33.959
+Mets la vidéo en pause, et écris tes cinq ou six lignes.
+
+00:08:38.959 --> 00:08:42.386
+On prépare, on ajoute, on ouvre le panier, on recharge.
+
+00:08:42.986 --> 00:08:45.880
+Puis on vérifie la ligne et le total.
+
+00:08:45.880 --> 00:08:50.620
+L'erreur fréquente, c'est de regarder seulement le petit compteur en haut de page.
+
+00:08:50.620 --> 00:08:53.376
+Il peut être juste alors que le panier est vide.
+
+00:08:54.376 --> 00:08:57.580
+Question. Un collègue attend une seconde avant de compter les produits,
+
+00:08:57.580 --> 00:09:00.200
+et le test échoue une fois sur vingt.
+
+00:09:00.200 --> 00:09:03.620
+Que proposes-tu ? Réponse A, attendre cinq secondes.
+
+00:09:03.620 --> 00:09:05.980
+Réponse B, relancer jusqu'au vert.
+
+00:09:05.980 --> 00:09:08.823
+Réponse C, attendre la première carte de produit.
+
+00:09:09.423 --> 00:09:11.864
+Repense au trajet d'un clic, et décide.
+
+00:09:18.464 --> 00:09:21.700
+C'est la réponse C. On attend le fait qui nous intéresse,
+
+00:09:21.700 --> 00:09:25.360
+avec une limite. Cinq secondes de pause ralentissent tout,
+
+00:09:25.360 --> 00:09:28.260
+sans rien garantir. Et relancer jusqu'au vert,
+
+00:09:28.260 --> 00:09:30.414
+c'est couvrir l'alarme avec un coussin.
+
+00:09:31.414 --> 00:09:32.409
+On résume.
+
+00:09:33.009 --> 00:09:38.121
+Choisis le sélecteur le plus stable, et demande des attributs de test aux développeurs.
+
+00:09:38.721 --> 00:09:41.536
+N'attends jamais une durée fixe, attends un état.
+
+00:09:42.136 --> 00:09:46.393
+Et fais repartir chaque test de zéro, pour qu'il ne dépende de personne.
+
+00:09:46.993 --> 00:09:50.760
+Le deuxième TP du cours te fait construire ces fichiers un par un,
+
+00:09:50.760 --> 00:09:52.980
+avec douze exercices corrigés.
+
+00:09:52.980 --> 00:09:55.980
+Fais dès maintenant la connexion, les produits et le panier,
+
+00:09:55.980 --> 00:09:58.240
+c'est là que tout se met en place.
+
+00:09:58.240 --> 00:10:00.500
+Garde la partie sur l'API pour la suite.
+
+00:10:00.500 --> 00:10:05.580
+Dans le prochain module, on enlève le navigateur et on parle directement au serveur.
+
+00:10:05.580 --> 00:10:07.500
+C'est plus rapide, et plus précis.
+
+00:10:07.500 --> 00:10:08.502
+À tout de suite.

@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:07.560
+Jusqu'ici, nous avons utilisé les mots-clés des autres.
+
+00:00:07.560 --> 00:00:10.020
+À partir de maintenant, tu crées les tiens.
+
+00:00:10.020 --> 00:00:12.320
+C'est le module le plus important du cours,
+
+00:00:12.320 --> 00:00:14.860
+car la qualité d'un projet Robot se joue ici,
+
+00:00:14.860 --> 00:00:17.181
+dans le choix des noms et dans le découpage.
+
+00:00:18.181 --> 00:00:19.536
+Voici le programme.
+
+00:00:20.136 --> 00:00:25.843
+On commence par un mot-clé simple, avec une valeur obligatoire et une valeur facultative.
+
+00:00:26.443 --> 00:00:29.989
+On lui fait rendre un résultat, que le test pourra vérifier.
+
+00:00:30.589 --> 00:00:32.760
+On découvre une écriture très lisible,
+
+00:00:32.760 --> 00:00:35.395
+où les valeurs sont au milieu de la phrase.
+
+00:00:35.995 --> 00:00:38.420
+On range tout cela dans un fichier partagé,
+
+00:00:38.420 --> 00:00:40.128
+qu'on appelle une ressource.
+
+00:00:40.728 --> 00:00:43.580
+Et comme d'habitude, on casse les choses exprès,
+
+00:00:43.580 --> 00:00:47.138
+pour savoir lire les messages le jour où cela arrive vraiment.
+
+00:00:48.138 --> 00:00:50.960
+Ce mot-clé calcule un prix toutes taxes comprises,
+
+00:00:50.960 --> 00:00:54.349
+avec une remise possible. Lisons-le ligne par ligne.
+
+00:00:54.950 --> 00:00:57.260
+Il est dans la section Keywords.
+
+00:00:57.260 --> 00:00:59.780
+Son nom est au bord, ses étapes sont décalées,
+
+00:00:59.780 --> 00:01:01.413
+exactement comme un test.
+
+00:01:02.013 --> 00:01:05.040
+La documentation dit ce que le nom ne dit pas,
+
+00:01:05.040 --> 00:01:09.419
+le taux de la taxe. Elle apparaîtra dans le journal et dans ton éditeur.
+
+00:01:10.019 --> 00:01:12.760
+La ligne Arguments déclare deux valeurs.
+
+00:01:12.760 --> 00:01:15.280
+Le prix hors taxe est obligatoire.
+
+00:01:15.280 --> 00:01:19.061
+La remise est facultative, car elle a une valeur par défaut, zéro.
+
+00:01:19.661 --> 00:01:22.620
+On refuse tout de suite une remise absurde.
+
+00:01:22.620 --> 00:01:25.700
+Une remise de cent vingt pour cent n'est pas un calcul,
+
+00:01:25.700 --> 00:01:26.909
+c'est une erreur de données.
+
+00:01:27.509 --> 00:01:30.540
+Enfin, on calcule et on renvoie le résultat.
+
+00:01:30.540 --> 00:01:32.568
+Le test décidera ce qu'il en fait.
+
+00:01:33.568 --> 00:01:35.740
+Premier test, un seul argument.
+
+00:01:35.740 --> 00:01:38.994
+La remise vaut zéro, le résultat attendu est cent vingt.
+
+00:01:39.594 --> 00:01:42.339
+Deuxième test, je donne la remise par son nom.
+
+00:01:42.339 --> 00:01:45.640
+Dix pour cent de remise sur cent, il reste quatre-vingt-dix,
+
+00:01:45.640 --> 00:01:48.823
+plus vingt pour cent de taxe, cela fait cent huit.
+
+00:01:49.424 --> 00:01:52.920
+Nommer un argument, c'est un cadeau pour celui qui relit.
+
+00:01:52.920 --> 00:01:56.120
+Le nombre dix, tout seul, pourrait être une quantité,
+
+00:01:56.120 --> 00:01:58.540
+un pourcentage ou un numéro de client.
+
+00:01:58.540 --> 00:02:00.486
+Avec son nom, le doute disparaît.
+
+00:02:01.486 --> 00:02:05.134
+Voici les formes que tu vas croiser dans les projets des autres.
+
+00:02:05.734 --> 00:02:08.040
+Obligatoire, ou facultatif.
+
+00:02:08.040 --> 00:02:10.880
+Ces deux-là suffisent dans la grande majorité des cas.
+
+00:02:11.480 --> 00:02:14.240
+L'arobase accepte autant de valeurs que l'on veut.
+
+00:02:14.240 --> 00:02:17.080
+Notre mot-clé Remplir le panier s'en servira,
+
+00:02:17.080 --> 00:02:19.439
+pour ajouter un, deux ou dix produits.
+
+00:02:20.039 --> 00:02:24.180
+L'esperluette ramasse tous les arguments nommés qui ne sont pas déclarés.
+
+00:02:24.180 --> 00:02:28.260
+C'est souple, mais une faute de frappe dans un nom passe inaperçue.
+
+00:02:28.260 --> 00:02:30.004
+À utiliser avec prudence.
+
+00:02:30.604 --> 00:02:32.740
+Et le type, après les deux points.
+
+00:02:32.740 --> 00:02:37.320
+Si la valeur ne se convertit pas, l'appel échoue avant la première action.
+
+00:02:37.320 --> 00:02:40.120
+Ton test n'a encore rien modifié dans l'application,
+
+00:02:40.120 --> 00:02:41.875
+et le message est précis.
+
+00:02:42.875 --> 00:02:45.240
+Parfois, on veut une vraie phrase.
+
+00:02:45.240 --> 00:02:47.272
+Le client Sara achète deux claviers.
+
+00:02:47.272 --> 00:02:50.500
+Robot permet de placer les valeurs au milieu du nom.
+
+00:02:50.500 --> 00:02:52.707
+On appelle cela un argument intégré.
+
+00:02:53.307 --> 00:02:57.080
+C'est agréable à lire, surtout avec des personnes du métier.
+
+00:02:57.080 --> 00:02:59.660
+Mais il y a un risque. Sans précaution,
+
+00:02:59.660 --> 00:03:02.540
+la phrase accepte n'importe quoi à la place des valeurs,
+
+00:03:02.540 --> 00:03:04.152
+même du texte absurde.
+
+00:03:05.152 --> 00:03:07.820
+Le test contient seulement la phrase.
+
+00:03:07.820 --> 00:03:09.980
+Pas de séparation, pas d'espaces doubles,
+
+00:03:09.980 --> 00:03:11.231
+tout est dans le nom.
+
+00:03:11.831 --> 00:03:14.560
+Dans la définition, chaque valeur a une règle,
+
+00:03:14.560 --> 00:03:18.400
+qu'on appelle un motif. Le nom est un mot sans espace.
+
+00:03:18.400 --> 00:03:22.100
+La quantité est faite de chiffres, puis convertie en entier.
+
+00:03:22.100 --> 00:03:25.162
+Et le produit est soit clavier, soit souris, rien d'autre.
+
+00:03:25.762 --> 00:03:28.260
+Le reste est un mot-clé normal.
+
+00:03:28.260 --> 00:03:32.231
+Avec ces règles, une phrase mal écrite n'est pas acceptée en silence.
+
+00:03:32.231 --> 00:03:35.080
+Robot répond que ce mot-clé n'existe pas,
+
+00:03:35.080 --> 00:03:37.052
+et tu vois la faute immédiatement.
+
+00:03:38.052 --> 00:03:40.351
+Première erreur, j'ai oublié le prix.
+
+00:03:40.351 --> 00:03:43.800
+Robot attendait un ou deux arguments, il en a reçu zéro.
+
+00:03:43.800 --> 00:03:47.914
+Compte tes séparations, il manque souvent deux espaces quelque part.
+
+00:03:48.514 --> 00:03:51.520
+Deuxième erreur, une remise de cent vingt.
+
+00:03:51.520 --> 00:03:53.592
+C'est notre propre message qui s'affiche.
+
+00:03:53.592 --> 00:03:59.387
+Compare avec une erreur technique, et tu comprends pourquoi il faut écrire ses messages soi-même.
+
+00:03:59.987 --> 00:04:02.780
+Troisième erreur, beaucoup de licornes.
+
+00:04:02.780 --> 00:04:07.020
+La phrase ne respecte pas nos motifs, donc aucun mot-clé ne correspond.
+
+00:04:07.020 --> 00:04:08.960
+C'est exactement ce que nous voulions.
+
+00:04:09.960 --> 00:04:13.460
+Tes mots-clés vont servir dans plusieurs fichiers de tests.
+
+00:04:13.460 --> 00:04:15.640
+On les range donc dans une ressource.
+
+00:04:15.640 --> 00:04:18.060
+C'est un fichier Robot presque normal,
+
+00:04:18.060 --> 00:04:21.000
+avec des réglages, des variables et des mots-clés,
+
+00:04:21.000 --> 00:04:22.335
+mais sans aucun test.
+
+00:04:22.935 --> 00:04:27.060
+Chaque test qui en a besoin l'importe avec une ligne dans ses réglages.
+
+00:04:27.060 --> 00:04:30.216
+Le mot-clé est écrit une fois, et utilisé partout.
+
+00:04:31.216 --> 00:04:33.200
+Voici une vraie ressource du projet.
+
+00:04:33.200 --> 00:04:36.200
+Une page de l'application, un fichier.
+
+00:04:36.200 --> 00:04:39.800
+Cette organisation porte un nom que tu entendras en entretien,
+
+00:04:39.800 --> 00:04:41.049
+le Page Object.
+
+00:04:41.649 --> 00:04:44.420
+Elle importe à son tour une ressource commune,
+
+00:04:44.420 --> 00:04:47.998
+qui contient l'ouverture du navigateur et l'adresse du site.
+
+00:04:48.598 --> 00:04:51.960
+Les sélecteurs, donc la façon de trouver chaque élément,
+
+00:04:51.960 --> 00:04:54.080
+sont ici et nulle part ailleurs.
+
+00:04:54.080 --> 00:04:57.300
+Le jour où un identifiant change, tu corriges cette ligne,
+
+00:04:57.300 --> 00:04:58.377
+et c'est terminé.
+
+00:04:58.977 --> 00:05:02.540
+Et l'action métier, se connecter, les utilise.
+
+00:05:02.540 --> 00:05:07.810
+Celui qui écrit un test n'a pas besoin de savoir qu'il existe un champ nommé m d p.
+
+00:05:08.810 --> 00:05:10.480
+Prenons un peu de hauteur.
+
+00:05:10.480 --> 00:05:12.680
+À gauche, deux fichiers de tests.
+
+00:05:12.680 --> 00:05:15.080
+Celui du panier a besoin de deux pages,
+
+00:05:15.080 --> 00:05:16.307
+les produits et le panier.
+
+00:05:16.907 --> 00:05:18.694
+Au milieu, une ressource par page.
+
+00:05:18.694 --> 00:05:20.580
+Elles ne se connaissent pas entre elles,
+
+00:05:20.580 --> 00:05:22.063
+et c'est très bien ainsi.
+
+00:05:22.663 --> 00:05:24.920
+Toutes s'appuient sur la ressource commune,
+
+00:05:24.920 --> 00:05:27.424
+qui est la seule à parler de SeleniumLibrary.
+
+00:05:28.024 --> 00:05:30.120
+Regarde le sens des flèches.
+
+00:05:30.120 --> 00:05:32.340
+Elles vont toujours de gauche à droite.
+
+00:05:32.340 --> 00:05:35.580
+Si une ressource commune se met à dépendre d'un test,
+
+00:05:35.580 --> 00:05:39.128
+ton projet fait un nœud, et tout devient difficile à modifier.
+
+00:05:40.128 --> 00:05:42.620
+Côté test, le fichier devient très court.
+
+00:05:42.620 --> 00:05:45.817
+Et quatre lignes de réglages font un gros travail.
+
+00:05:46.417 --> 00:05:50.080
+On importe la ressource. Le chemin part du fichier de test,
+
+00:05:50.080 --> 00:05:52.869
+et les deux points au début remontent d'un dossier.
+
+00:05:53.469 --> 00:05:57.720
+Suite Setup s'exécute une fois, avant tous les tests du fichier.
+
+00:05:57.720 --> 00:06:02.040
+On y ouvre le navigateur. Suite Teardown s'exécute une fois à la fin,
+
+00:06:02.040 --> 00:06:03.236
+et le referme.
+
+00:06:03.836 --> 00:06:07.180
+Test Setup, lui, s'exécute avant chaque test.
+
+00:06:07.180 --> 00:06:10.780
+Ici, il vide le panier et revient à la page de départ.
+
+00:06:10.780 --> 00:06:15.959
+Grâce à cette seule ligne, aucun test ne dépend de ce que le précédent a laissé derrière lui.
+
+00:06:16.959 --> 00:06:19.900
+Libdoc marche aussi avec tes ressources.
+
+00:06:19.900 --> 00:06:25.908
+En une commande, un nouveau collègue découvre le vocabulaire disponible pour la page de connexion.
+
+00:06:26.508 --> 00:06:28.741
+Lis cette liste comme un dictionnaire.
+
+00:06:28.741 --> 00:06:31.380
+Deux actions, trois vérifications.
+
+00:06:31.380 --> 00:06:34.860
+S'il ne comprend pas un nom, ce n'est pas à lui de faire un effort,
+
+00:06:34.860 --> 00:06:36.015
+c'est au nom de changer.
+
+00:06:37.015 --> 00:06:41.680
+Quand le projet grandit, deux ressources finissent par avoir un mot-clé du même nom.
+
+00:06:41.680 --> 00:06:45.416
+Ici, calculer le prix existe pour la France et pour l'export.
+
+00:06:46.016 --> 00:06:50.160
+Robot refuse de choisir à ta place, et il liste les candidats.
+
+00:06:50.160 --> 00:06:55.358
+C'est sage. Un outil qui choisirait au hasard te donnerait des résultats faux en silence.
+
+00:06:55.958 --> 00:06:59.500
+Le deuxième test passe, car il donne le nom complet,
+
+00:06:59.500 --> 00:07:02.440
+le nom du fichier, un point, puis le nom du mot-clé.
+
+00:07:02.440 --> 00:07:05.920
+Cela dépanne. Mais la meilleure solution reste de renommer,
+
+00:07:05.920 --> 00:07:08.331
+pour que chaque nom dise clairement ce qu'il fait.
+
+00:07:09.331 --> 00:07:11.761
+Puisqu'on parle de noms, voici mes repères.
+
+00:07:12.361 --> 00:07:14.580
+À gauche, des noms qui décrivent la technique,
+
+00:07:14.580 --> 00:07:19.740
+ou qui ne décrivent rien. Le bouton bleu sera vert au prochain changement de charte.
+
+00:07:19.740 --> 00:07:24.107
+Et un nom avec trois fois le mot et annonce un mot-clé qui fait trop de choses.
+
+00:07:24.707 --> 00:07:28.800
+À droite, des intentions. Les actions commencent par un verbe.
+
+00:07:28.800 --> 00:07:31.083
+Les vérifications disent ce qui doit être vrai.
+
+00:07:31.083 --> 00:07:33.220
+Lis tes tests à voix haute.
+
+00:07:33.220 --> 00:07:36.368
+Si la phrase est claire pour un collègue du métier, tu as gagné.
+
+00:07:37.368 --> 00:07:39.440
+Faut-il tout transformer en mot-clé ?
+
+00:07:39.440 --> 00:07:40.975
+Non. Pose-toi deux questions.
+
+00:07:41.575 --> 00:07:43.880
+Est-ce que ces étapes se répètent ailleurs ?
+
+00:07:43.880 --> 00:07:45.132
+Si oui, crée un mot-clé.
+
+00:07:45.732 --> 00:07:47.700
+Est-ce que le test montre de la technique,
+
+00:07:47.700 --> 00:07:49.780
+un sélecteur, une attente ?
+
+00:07:49.780 --> 00:07:53.300
+Si oui, cache-la aussi. Sinon, laisse la ligne dans le test,
+
+00:07:53.300 --> 00:07:54.482
+elle est à sa place.
+
+00:07:55.082 --> 00:07:58.540
+Et surveille la taille. Au-delà d'une dizaine d'étapes,
+
+00:07:58.540 --> 00:08:02.144
+un mot-clé cache sûrement deux ou trois actions différentes. Découpe-le.
+
+00:08:03.144 --> 00:08:06.066
+Un cas que l'on voit souvent en revue de code.
+
+00:08:06.066 --> 00:08:08.000
+Ce mot-clé a neuf arguments.
+
+00:08:08.000 --> 00:08:10.600
+À l'appel, on lit une rangée de valeurs,
+
+00:08:10.600 --> 00:08:13.773
+et plus personne ne sait à quoi correspond la sixième.
+
+00:08:14.373 --> 00:08:16.004
+Comment le rendre lisible ?
+
+00:08:16.004 --> 00:08:19.268
+Mets en pause, écris la ligne des arguments et un appel.
+
+00:08:24.268 --> 00:08:27.220
+Seuls le nom et le prénom restent obligatoires.
+
+00:08:27.220 --> 00:08:31.842
+La ville a une valeur par défaut, et tout le reste passe par des options nommées.
+
+00:08:32.442 --> 00:08:35.840
+L'appel devient clair. Alami, Sara, canal web,
+
+00:08:35.840 --> 00:08:39.220
+client important. Tu lis la ligne sans ouvrir la définition.
+
+00:08:39.820 --> 00:08:42.480
+Il y a une limite, tu la connais déjà.
+
+00:08:42.480 --> 00:08:45.740
+Une faute dans le nom d'une option ne sera pas signalée.
+
+00:08:45.740 --> 00:08:51.132
+Si la liste des options est fermée, déclare plutôt chaque argument avec sa valeur par défaut.
+
+00:08:52.132 --> 00:08:55.180
+Question. Dix tests contiennent les cinq mêmes étapes pour vider le panier.
+
+00:08:55.180 --> 00:08:59.820
+Que fais-tu ? Réponse A, je recopie, c'est plus rapide.
+
+00:08:59.820 --> 00:09:03.020
+Réponse B, je crée un mot-clé dans la ressource du panier.
+
+00:09:03.020 --> 00:09:05.904
+Réponse C, je fusionne les dix tests en un seul.
+
+00:09:06.504 --> 00:09:09.446
+Pense au jour où la page du panier changera, et choisis.
+
+00:09:16.046 --> 00:09:18.880
+C'est la réponse B. Un seul endroit à corriger,
+
+00:09:18.880 --> 00:09:23.480
+et des tests plus courts. Recopier va vite aujourd'hui et coûte cher demain.
+
+00:09:23.480 --> 00:09:26.640
+Et fusionner dix tests en un seul est pire encore,
+
+00:09:26.640 --> 00:09:29.216
+car le premier échec cacherait les neuf suivants.
+
+00:09:30.216 --> 00:09:31.417
+On récapitule.
+
+00:09:32.017 --> 00:09:35.743
+Un mot-clé porte une seule intention, et son nom la dit clairement.
+
+00:09:36.343 --> 00:09:41.702
+Nomme tes arguments à l'appel, et donne-leur un type quand une mauvaise valeur peut faire des dégâts.
+
+00:09:42.302 --> 00:09:45.690
+Range chaque page dans sa ressource, avec ses sélecteurs.
+
+00:09:46.290 --> 00:09:50.199
+Dans le prochain module, on utilise tout cela sur la boutique.
+
+00:09:50.199 --> 00:09:52.680
+Connexion, recherche, panier, et surtout,
+
+00:09:52.680 --> 00:09:54.660
+l'art d'attendre au bon moment.
+
+00:09:54.660 --> 00:09:55.783
+À tout de suite.

@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.060
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.060 --> 00:00:07.340
+L'installation est prête, on écrit maintenant un premier test.
+
+00:00:07.340 --> 00:00:10.440
+Il va passer du premier coup, et cela ne prouvera rien.
+
+00:00:10.440 --> 00:00:12.920
+C'est pour cela que nous allons aussi le faire échouer,
+
+00:00:12.920 --> 00:00:17.633
+exprès. À la fin du module, tu lanceras un test dans un vrai navigateur.
+
+00:00:18.633 --> 00:00:21.980
+Voici le fichier zéro zéro, sans navigateur.
+
+00:00:21.980 --> 00:00:24.780
+J'aime commencer par lui, car il ne dépend ni de Chrome,
+
+00:00:24.780 --> 00:00:28.740
+ni du site. S'il échoue, le problème vient de l'installation,
+
+00:00:28.740 --> 00:00:30.032
+et de rien d'autre.
+
+00:00:30.632 --> 00:00:33.700
+Une section commence toujours par trois étoiles.
+
+00:00:33.700 --> 00:00:37.780
+Ici Settings, les réglages, avec une phrase de documentation.
+
+00:00:38.380 --> 00:00:41.320
+La section Test Cases contient les tests.
+
+00:00:41.320 --> 00:00:44.100
+Le nom du test commence tout au bord de la ligne.
+
+00:00:44.100 --> 00:00:47.232
+C'est une vraie phrase, avec des espaces et des accents.
+
+00:00:47.832 --> 00:00:50.440
+Ses étapes sont décalées vers la droite.
+
+00:00:50.440 --> 00:00:54.540
+Evaluate confie un calcul à Python, deux claviers et une souris,
+
+00:00:54.540 --> 00:00:57.883
+et range le résultat dans une variable nommée total.
+
+00:00:58.483 --> 00:01:01.200
+Et cette ligne fait toute la valeur du test.
+
+00:01:01.200 --> 00:01:03.740
+Elle compare le résultat avec ce que j'attends.
+
+00:01:03.740 --> 00:01:06.460
+Sans elle, le test passerait toujours,
+
+00:01:06.460 --> 00:01:07.947
+même avec un calcul faux.
+
+00:01:08.547 --> 00:01:12.089
+Le deuxième test vérifie que les accents sont bien lus.
+
+00:01:12.089 --> 00:01:16.201
+S'il échoue, ton fichier n'est pas enregistré au format UTF huit.
+
+00:01:17.201 --> 00:01:20.580
+Un fichier Robot peut contenir quatre sections principales,
+
+00:01:20.580 --> 00:01:22.533
+et tu n'as pas besoin de toutes.
+
+00:01:23.133 --> 00:01:25.820
+Settings pour ce que le fichier utilise,
+
+00:01:25.820 --> 00:01:29.945
+les bibliothèques, les ressources, et ce qu'il faut préparer ou nettoyer.
+
+00:01:30.545 --> 00:01:33.140
+Variables pour les valeurs que tu veux nommer,
+
+00:01:33.140 --> 00:01:35.098
+comme une adresse ou un navigateur.
+
+00:01:35.698 --> 00:01:39.860
+Test Cases pour les tests, et Keywords pour tes propres mots-clés.
+
+00:01:39.860 --> 00:01:43.080
+Un fichier sans la section Test Cases n'est pas un test,
+
+00:01:43.080 --> 00:01:44.980
+c'est une ressource à partager.
+
+00:01:44.980 --> 00:01:46.421
+On en écrira plusieurs.
+
+00:01:47.421 --> 00:01:52.220
+On lance le fichier. L'option tiret d range les rapports dans le dossier résultats.
+
+00:01:52.220 --> 00:01:54.873
+Sans elle, ils s'éparpillent dans ton projet.
+
+00:01:55.473 --> 00:01:58.580
+Chaque test a sa ligne, et la réponse est à droite.
+
+00:01:58.580 --> 00:02:01.005
+Deux fois PASS, les deux tests ont réussi.
+
+00:02:01.605 --> 00:02:04.520
+Ensuite le bilan. Deux tests, deux réussis,
+
+00:02:04.520 --> 00:02:07.860
+zéro échec. Regarde toujours le nombre total.
+
+00:02:07.860 --> 00:02:10.640
+Zéro échec sur zéro test, cela arrive aussi,
+
+00:02:10.640 --> 00:02:12.614
+et ce n'est pas une bonne nouvelle.
+
+00:02:13.214 --> 00:02:14.540
+Et trois fichiers sont créés.
+
+00:02:14.540 --> 00:02:18.660
+Un pour les outils, et deux pages à ouvrir dans ton navigateur,
+
+00:02:18.660 --> 00:02:20.099
+le journal et le rapport.
+
+00:02:21.099 --> 00:02:24.440
+Cette comparaison porte un nom, une assertion.
+
+00:02:24.440 --> 00:02:27.820
+C'est elle qui transforme une suite d'actions en un test.
+
+00:02:27.820 --> 00:02:31.580
+Les mots-clés d'assertion de Robot contiennent presque toujours le mot Should,
+
+00:02:31.580 --> 00:02:32.811
+qui veut dire devrait.
+
+00:02:33.411 --> 00:02:36.520
+Voici ma règle, et je te demande de l'adopter.
+
+00:02:36.520 --> 00:02:39.720
+Un test que tu n'as jamais vu échouer ne prouve rien.
+
+00:02:39.720 --> 00:02:42.380
+Peut-être qu'il ne vérifie pas ce que tu crois.
+
+00:02:42.380 --> 00:02:45.240
+Alors avant de faire confiance à un test vert,
+
+00:02:45.240 --> 00:02:47.855
+on le met au rouge, une fois, volontairement.
+
+00:02:48.855 --> 00:02:52.080
+J'ai remplacé cent dix-neuf virgule sept par cent vingt,
+
+00:02:52.080 --> 00:02:54.167
+j'ai enregistré, et j'ai relancé.
+
+00:02:54.767 --> 00:02:58.960
+Le premier test échoue, et la raison est écrite juste en dessous.
+
+00:02:58.960 --> 00:03:02.820
+Le point d'exclamation suivi du signe égal veut dire différent de.
+
+00:03:02.820 --> 00:03:04.760
+À gauche, la valeur obtenue.
+
+00:03:04.760 --> 00:03:06.800
+À droite, la valeur attendue.
+
+00:03:06.800 --> 00:03:09.841
+Garde cet ordre en tête, tu vas le lire tous les jours.
+
+00:03:10.441 --> 00:03:13.020
+Le deuxième test passe quand même.
+
+00:03:13.020 --> 00:03:17.720
+Un échec n'arrête pas les autres, donc une seule exécution te donne la liste complète
+
+00:03:17.720 --> 00:03:18.577
+des problèmes.
+
+00:03:19.177 --> 00:03:22.040
+Si tout reste vert après ta modification,
+
+00:03:22.040 --> 00:03:24.120
+il y a une explication simple.
+
+00:03:24.120 --> 00:03:26.120
+Tu n'as pas enregistré le fichier.
+
+00:03:26.120 --> 00:03:28.685
+Remets maintenant la bonne valeur, et relance.
+
+00:03:29.685 --> 00:03:32.460
+Voici donc le cycle que je te propose.
+
+00:03:32.460 --> 00:03:34.467
+Tu écris le test, tu le vois passer.
+
+00:03:35.067 --> 00:03:38.300
+Tu fausses la valeur attendue, et tu vérifies qu'il échoue,
+
+00:03:38.300 --> 00:03:40.720
+avec un message que tu comprends.
+
+00:03:40.720 --> 00:03:43.720
+Si le message n'est pas clair pour toi aujourd'hui,
+
+00:03:43.720 --> 00:03:45.737
+il ne le sera pour personne dans six mois.
+
+00:03:46.337 --> 00:03:50.260
+Tu remets la bonne valeur, et tu peux partager ton test.
+
+00:03:50.260 --> 00:03:54.627
+Cela prend trente secondes, et cela élimine les tests qui ne vérifient rien.
+
+00:03:55.627 --> 00:03:58.480
+Tout le monde rencontre cette erreur le premier jour.
+
+00:03:58.480 --> 00:04:01.440
+J'ai écrit Log, un seul espace, puis Bonjour.
+
+00:04:01.440 --> 00:04:04.299
+Je voulais écrire un message dans le journal.
+
+00:04:04.899 --> 00:04:08.380
+Robot répond qu'il ne trouve aucun mot-clé nommé Log Bonjour.
+
+00:04:08.380 --> 00:04:13.941
+Et il est gentil, il devine la cause, il demande si on a oublié des espaces entre le
+
+00:04:13.941 --> 00:04:15.232
+mot-clé et sa valeur.
+
+00:04:15.832 --> 00:04:20.340
+Pourquoi cette règle ? Parce que les noms ont le droit de contenir des espaces.
+
+00:04:20.340 --> 00:04:23.804
+Il faut donc un autre signe pour séparer le nom et les valeurs.
+
+00:04:24.804 --> 00:04:28.980
+La règle est courte. Au moins deux espaces séparent chaque morceau de la ligne.
+
+00:04:28.980 --> 00:04:33.267
+L'usage, c'est quatre, et je te conseille de garder quatre partout.
+
+00:04:33.867 --> 00:04:36.320
+Le signe dièse commence un commentaire.
+
+00:04:36.320 --> 00:04:38.380
+Tu vois la version fausse en commentaire,
+
+00:04:38.380 --> 00:04:40.380
+et la version juste en dessous.
+
+00:04:40.380 --> 00:04:42.920
+À l'écran, la différence est minuscule.
+
+00:04:42.920 --> 00:04:44.589
+Pour Robot, elle change tout.
+
+00:04:45.189 --> 00:04:47.360
+Et quand une ligne devient trop longue,
+
+00:04:47.360 --> 00:04:50.440
+trois points au début de la ligne suivante la prolongent.
+
+00:04:50.440 --> 00:04:53.500
+Ici, le dernier morceau est un message personnel,
+
+00:04:53.500 --> 00:04:55.886
+affiché seulement en cas d'échec.
+
+00:04:56.886 --> 00:04:58.920
+Passons au vrai navigateur.
+
+00:04:58.920 --> 00:05:01.426
+Le site doit tourner dans ta deuxième fenêtre.
+
+00:05:02.026 --> 00:05:06.280
+Une ligne nouvelle dans les réglages, on importe SeleniumLibrary.
+
+00:05:06.280 --> 00:05:08.904
+C'est elle qui apporte les mots-clés du navigateur.
+
+00:05:09.504 --> 00:05:12.880
+Deux variables. L'adresse du site, lue dans l'environnement,
+
+00:05:12.880 --> 00:05:14.540
+avec une valeur par défaut.
+
+00:05:14.540 --> 00:05:17.160
+Et le navigateur, headless chrome.
+
+00:05:17.160 --> 00:05:19.220
+Headless veut dire sans fenêtre.
+
+00:05:19.220 --> 00:05:21.290
+Chrome travaille, mais tu ne le vois pas.
+
+00:05:21.890 --> 00:05:24.104
+D'abord on agit, on ouvre la page.
+
+00:05:24.704 --> 00:05:29.920
+Ensuite on vérifie deux choses, le titre de l'onglet et la présence du champ e-mail.
+
+00:05:29.920 --> 00:05:34.279
+Ouvrir une page ne suffit pas, une page d'erreur s'ouvre très bien aussi.
+
+00:05:34.879 --> 00:05:38.100
+Et on nettoie. Teardown veut dire démontage.
+
+00:05:38.100 --> 00:05:41.480
+Cette ligne s'exécute même si une vérification échoue,
+
+00:05:41.480 --> 00:05:44.435
+donc aucun navigateur ne reste ouvert dans l'ombre.
+
+00:05:45.435 --> 00:05:47.980
+La première exécution passe.
+
+00:05:47.980 --> 00:05:50.880
+La toute première fois, compte quelques secondes de plus,
+
+00:05:50.880 --> 00:05:53.893
+car Selenium télécharge le pilote de Chrome.
+
+00:05:54.493 --> 00:05:57.900
+Ensuite, j'ai donné une adresse où personne ne répond.
+
+00:05:57.900 --> 00:06:00.811
+Le message contient les mots connection refused,
+
+00:06:00.811 --> 00:06:05.180
+connexion refusée. Ici, ni le test ni le produit ne sont en cause.
+
+00:06:05.180 --> 00:06:07.190
+La maison est fermée, tout simplement.
+
+00:06:07.790 --> 00:06:13.060
+J'ai raccourci la sortie. En vrai, tu verras une longue suite de lignes incompréhensibles
+
+00:06:13.060 --> 00:06:15.520
+après ce message. Ne les lis pas.
+
+00:06:15.520 --> 00:06:19.501
+Dans une erreur, la première phrase est presque toujours la plus utile.
+
+00:06:20.501 --> 00:06:23.380
+Ouvre maintenant le fichier report point html,
+
+00:06:23.380 --> 00:06:25.300
+dans le dossier résultats.
+
+00:06:25.300 --> 00:06:27.820
+Le fond est vert, donc tout a réussi.
+
+00:06:27.820 --> 00:06:30.327
+Un seul échec suffit à le rendre rouge.
+
+00:06:30.927 --> 00:06:34.420
+En bas, les statistiques, au total, puis par tag,
+
+00:06:34.420 --> 00:06:38.860
+puis par fichier. Tu peux envoyer cette page à quelqu'un qui n'a jamais vu Robot,
+
+00:06:38.860 --> 00:06:39.758
+il comprendra.
+
+00:06:40.758 --> 00:06:43.280
+Et voici log point html, le journal.
+
+00:06:43.280 --> 00:06:46.654
+Il contient la même exécution, mais en détail.
+
+00:06:47.254 --> 00:06:51.000
+Chaque suite et chaque test se déplient avec le petit signe plus.
+
+00:06:51.000 --> 00:06:53.540
+À l'intérieur, tu retrouves tous les mots-clés,
+
+00:06:53.540 --> 00:06:55.340
+leurs valeurs et leur durée.
+
+00:06:55.340 --> 00:06:58.720
+Le rapport dit combien, le journal dit où et pourquoi.
+
+00:06:58.720 --> 00:07:00.693
+On lui consacrera un module complet.
+
+00:07:01.693 --> 00:07:04.560
+Tous les tests de ce cours suivront la même forme,
+
+00:07:04.560 --> 00:07:07.870
+en quatre temps. Tu viens de l'utiliser sans le savoir.
+
+00:07:08.470 --> 00:07:11.460
+Préparer un état connu, puis faire une action.
+
+00:07:11.460 --> 00:07:16.031
+Une seule action importante par test, sinon tu ne sauras pas laquelle a cassé.
+
+00:07:16.631 --> 00:07:19.820
+Vérifier le résultat, et nettoyer derrière soi,
+
+00:07:19.820 --> 00:07:23.007
+pour que le test suivant démarre dans de bonnes conditions.
+
+00:07:24.007 --> 00:07:27.660
+Comment ai-je su que le mot-clé Title Should Be existait ?
+
+00:07:27.660 --> 00:07:29.380
+Je ne l'ai pas appris par cœur.
+
+00:07:29.380 --> 00:07:33.582
+J'ai demandé à libdoc, l'outil de documentation fourni avec Robot.
+
+00:07:34.182 --> 00:07:36.260
+La commande list cherche dans les noms.
+
+00:07:36.260 --> 00:07:39.580
+Les étoiles remplacent n'importe quel texte.
+
+00:07:39.580 --> 00:07:43.618
+Quatre mots-clés parlent de titres, et le dernier est celui que nous voulons.
+
+00:07:44.218 --> 00:07:48.760
+La commande show donne les détails, le nom des arguments et leur type.
+
+00:07:48.760 --> 00:07:54.260
+Ici, le titre est obligatoire, et le message d'erreur personnel est facultatif.
+
+00:07:54.260 --> 00:07:56.620
+Tout cela fonctionne sans connexion à Internet,
+
+00:07:56.620 --> 00:08:00.619
+et donc sans copier un exemple périmé trouvé sur un forum.
+
+00:08:01.619 --> 00:08:03.460
+Un petit jeu de relecture.
+
+00:08:03.460 --> 00:08:05.540
+Ces quatre lignes viennent d'un même fichier,
+
+00:08:05.540 --> 00:08:07.560
+et chacune contient un défaut.
+
+00:08:07.560 --> 00:08:11.029
+Pour chaque ligne, dis ce que Robot va comprendre, et corrige.
+
+00:08:11.629 --> 00:08:15.482
+Mets la vidéo en pause, et cherche avant d'écouter la correction.
+
+00:08:20.482 --> 00:08:23.340
+Les lignes un et trois avaient un seul espace,
+
+00:08:23.340 --> 00:08:25.049
+avant Evaluate et après Log.
+
+00:08:25.049 --> 00:08:28.293
+Robot cherchait donc des mots-clés qui n'existent pas.
+
+00:08:28.893 --> 00:08:32.460
+La deuxième ligne comparait un nombre avec un texte.
+
+00:08:32.460 --> 00:08:36.000
+Entre dollar et accolades, cinq devient un vrai nombre.
+
+00:08:36.000 --> 00:08:38.153
+On en reparle dès le prochain module.
+
+00:08:38.753 --> 00:08:41.340
+Et la dernière ligne n'était pas décalée.
+
+00:08:41.340 --> 00:08:44.560
+Collée au bord, elle devient le nom d'un nouveau test.
+
+00:08:44.560 --> 00:08:47.180
+La mise en page fait partie de la syntaxe,
+
+00:08:47.180 --> 00:08:48.606
+ce n'est pas de la décoration.
+
+00:08:49.606 --> 00:08:53.320
+Question. Un test ouvre la page, remplit deux champs et clique.
+
+00:08:53.320 --> 00:08:54.960
+Il est vert depuis six mois.
+
+00:08:54.960 --> 00:08:58.600
+Quel est le problème ? Réponse A, il n'a aucune vérification.
+
+00:08:58.600 --> 00:09:01.120
+Réponse B, il lui manque des commentaires.
+
+00:09:01.120 --> 00:09:04.249
+Réponse C, il devrait utiliser une fenêtre visible.
+
+00:09:04.849 --> 00:09:07.000
+Demande-toi ce qui pourrait le faire échouer,
+
+00:09:07.000 --> 00:09:09.009
+et réfléchis quelques secondes.
+
+00:09:15.609 --> 00:09:19.720
+C'est la réponse A. Il échouera seulement si un élément disparaît.
+
+00:09:19.720 --> 00:09:22.700
+Si la connexion est refusée à tort, il restera vert.
+
+00:09:22.700 --> 00:09:27.020
+Les commentaires n'y changeront rien, et la fenêtre visible non plus.
+
+00:09:27.020 --> 00:09:29.643
+Il lui manque une ligne qui contrôle le résultat.
+
+00:09:30.643 --> 00:09:32.030
+Résumons ce module.
+
+00:09:32.630 --> 00:09:35.640
+Deux espaces au minimum, quatre par habitude,
+
+00:09:35.640 --> 00:09:37.213
+entre un mot-clé et ses valeurs.
+
+00:09:37.813 --> 00:09:41.616
+Une assertion dans chaque test, sinon ce n'est qu'une démonstration.
+
+00:09:42.216 --> 00:09:46.232
+Et on fausse l'attendu une fois, pour vérifier que l'alarme sonne vraiment.
+
+00:09:46.832 --> 00:09:49.740
+Dans le prochain module, on s'attaque aux variables,
+
+00:09:49.740 --> 00:09:52.580
+et à une énigme qui fait perdre des heures.
+
+00:09:52.580 --> 00:09:55.720
+Pourquoi Robot affirme que cinq n'est pas égal à cinq.
+
+00:09:55.720 --> 00:09:56.770
+À tout de suite.

@@ -1,0 +1,568 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.240
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.240 --> 00:00:06.340
+Nous avons vingt-trois tests fiables.
+
+00:00:06.340 --> 00:00:09.840
+Mais un test qui reste sur ta machine ne protège que toi.
+
+00:00:09.840 --> 00:00:13.120
+Dans ce dernier module, on choisit quels tests lancer,
+
+00:00:13.120 --> 00:00:18.096
+on les accélère, puis on les confie à une machine qui les exécute à chaque changement de code.
+
+00:00:19.096 --> 00:00:21.140
+Un tag, c'est une étiquette.
+
+00:00:21.140 --> 00:00:23.420
+Un test peut en porter plusieurs.
+
+00:00:23.420 --> 00:00:25.660
+Quand ton projet aura trois cents tests,
+
+00:00:25.660 --> 00:00:27.573
+tu ne voudras pas toujours tout lancer.
+
+00:00:28.173 --> 00:00:30.440
+Le tag le plus précieux s'appelle fumée,
+
+00:00:30.440 --> 00:00:33.600
+smoke en anglais. L'image vient de l'électronique.
+
+00:00:33.600 --> 00:00:36.560
+On branche l'appareil, et on regarde s'il fume.
+
+00:00:36.560 --> 00:00:40.660
+Ce sont quelques tests rapides, qui disent si l'application est vivante.
+
+00:00:40.660 --> 00:00:43.339
+S'ils échouent, inutile de lancer le reste.
+
+00:00:44.339 --> 00:00:47.900
+Dans les réglages, Test Tags s'applique à tout le fichier.
+
+00:00:47.900 --> 00:00:51.329
+Tous ces tests sont des tests web, et concernent la connexion.
+
+00:00:51.929 --> 00:00:54.300
+Dans un test, on ajoute les siens.
+
+00:00:54.300 --> 00:00:56.587
+Le premier appartient à la série de fumée.
+
+00:00:57.187 --> 00:00:59.151
+Le deuxième est un cas négatif.
+
+00:00:59.751 --> 00:01:03.020
+Garde peu de familles. Le niveau, le domaine,
+
+00:01:03.020 --> 00:01:05.240
+la technique, et c'est à peu près tout.
+
+00:01:05.240 --> 00:01:08.460
+Un tag avec le nom d'un collègue, ou un tag urgent deux,
+
+00:01:08.460 --> 00:01:11.180
+ne sert à personne. Voici ma règle.
+
+00:01:11.180 --> 00:01:14.073
+Un tag sans commande qui l'utilise doit disparaître.
+
+00:01:15.073 --> 00:01:17.479
+Côté commande, deux options suffisent,
+
+00:01:17.479 --> 00:01:18.651
+include et exclude.
+
+00:01:19.251 --> 00:01:21.560
+Un seul tag, la série de fumée.
+
+00:01:21.560 --> 00:01:23.920
+Dans notre projet, elle contient cinq tests,
+
+00:01:23.920 --> 00:01:25.528
+un par grande fonction.
+
+00:01:26.128 --> 00:01:28.940
+On combine avec and et or, en majuscules,
+
+00:01:28.940 --> 00:01:31.735
+sans espace. And demande les deux tags,
+
+00:01:31.735 --> 00:01:33.444
+or se contente d'un seul.
+
+00:01:34.044 --> 00:01:37.340
+Exclude retire des tests, et il l'emporte toujours.
+
+00:01:37.340 --> 00:01:40.079
+Ici, il reste les trois cas d'erreur de l'API.
+
+00:01:40.679 --> 00:01:44.060
+Et pour un seul test, donne son nom entre guillemets.
+
+00:01:44.060 --> 00:01:47.903
+L'étoile est permise, pour prendre tous ceux qui commencent de la même façon.
+
+00:01:48.903 --> 00:01:51.140
+Les commandes deviennent vite longues.
+
+00:01:51.140 --> 00:01:53.348
+Range les options dans un petit fichier,
+
+00:01:53.348 --> 00:01:55.403
+et tu ne taperas plus qu'un seul nom.
+
+00:01:56.003 --> 00:01:59.960
+Une option par ligne. Le tag choisi, le dossier des résultats,
+
+00:01:59.960 --> 00:02:01.993
+et le nom affiché dans le rapport.
+
+00:02:02.593 --> 00:02:05.540
+L'option argument file lit ce fichier.
+
+00:02:05.540 --> 00:02:08.160
+L'avantage est double. Tu ne te trompes plus,
+
+00:02:08.160 --> 00:02:10.980
+et toute l'équipe lance exactement la même série,
+
+00:02:10.980 --> 00:02:13.640
+sur chaque machine. Ce fichier va dans Git,
+
+00:02:13.640 --> 00:02:14.711
+comme le reste.
+
+00:02:15.711 --> 00:02:19.340
+La variable last exit code affiche le code de retour.
+
+00:02:19.340 --> 00:02:22.700
+C'est lui que lira la machine d'intégration continue.
+
+00:02:23.300 --> 00:02:26.040
+Premier cas, un tag qui n'existe pas.
+
+00:02:26.040 --> 00:02:29.920
+Aucun test n'est lancé, et le code est deux cent cinquante-deux.
+
+00:02:29.920 --> 00:02:33.140
+Ce n'est pas un test raté, c'est une mauvaise commande.
+
+00:02:33.140 --> 00:02:35.020
+Heureusement que Robot se plaint.
+
+00:02:35.020 --> 00:02:38.476
+Un résultat vert avec zéro test serait bien plus dangereux.
+
+00:02:39.076 --> 00:02:41.060
+Deuxième cas, un vrai échec.
+
+00:02:41.060 --> 00:02:43.227
+Le code vaut un, car un test a échoué.
+
+00:02:44.227 --> 00:02:47.126
+Zéro, tout va bien, la livraison peut continuer.
+
+00:02:47.726 --> 00:02:50.960
+De un à deux cent quarante-neuf, c'est le nombre d'échecs.
+
+00:02:50.960 --> 00:02:54.096
+Au-delà, le code reste bloqué à deux cent cinquante.
+
+00:02:54.696 --> 00:02:57.660
+Au-dessus, le problème ne vient pas des tests.
+
+00:02:57.660 --> 00:03:00.920
+La commande est fausse, quelqu'un a arrêté l'exécution,
+
+00:03:00.920 --> 00:03:03.160
+ou l'outil lui-même a eu un souci.
+
+00:03:03.160 --> 00:03:06.410
+Inutile de relancer les tests, il faut lire le message.
+
+00:03:07.410 --> 00:03:12.180
+Passons à la vitesse. Par défaut, Robot lance les tests l'un après l'autre.
+
+00:03:12.180 --> 00:03:14.852
+L'outil pabot lance plusieurs Robot en même temps.
+
+00:03:15.452 --> 00:03:17.760
+Il distribue les fichiers de tests.
+
+00:03:17.760 --> 00:03:21.960
+Chaque processus prend un fichier, avec son propre navigateur,
+
+00:03:21.960 --> 00:03:24.246
+puis il en prend un autre dès qu'il a fini.
+
+00:03:24.846 --> 00:03:28.120
+À la fin, pabot rassemble tout dans un seul rapport,
+
+00:03:28.120 --> 00:03:29.958
+comme si rien n'avait été séparé.
+
+00:03:30.958 --> 00:03:33.200
+Une vraie mesure, sur nos vingt-trois tests.
+
+00:03:33.200 --> 00:03:35.555
+En série, presque trente secondes.
+
+00:03:36.155 --> 00:03:38.980
+La même suite, avec trois processus.
+
+00:03:38.980 --> 00:03:41.980
+Le réglage command indique à pabot où se trouve Robot.
+
+00:03:41.980 --> 00:03:45.440
+Sans lui, comme notre environnement n'est pas activé,
+
+00:03:45.440 --> 00:03:46.922
+il ne trouve pas le programme.
+
+00:03:47.522 --> 00:03:50.248
+Deux durées s'affichent. Le total du travail,
+
+00:03:50.248 --> 00:03:53.271
+quarante secondes, et le temps réellement attendu,
+
+00:03:53.271 --> 00:03:56.649
+dix-sept secondes. C'est la deuxième qui compte pour toi.
+
+00:03:57.249 --> 00:04:01.040
+Remarque que trois processus ne divisent pas le temps par trois.
+
+00:04:01.040 --> 00:04:05.547
+Il faut ouvrir trois navigateurs, et le fichier le plus long impose son rythme.
+
+00:04:06.547 --> 00:04:08.920
+Le parallèle ne crée pas de problèmes,
+
+00:04:08.920 --> 00:04:10.758
+il révèle ceux qui étaient déjà là.
+
+00:04:11.358 --> 00:04:14.660
+Soixante tests retirent de l'argent sur le même compte.
+
+00:04:14.660 --> 00:04:18.980
+En série, tout passe. En parallèle, chacun modifie le solde de l'autre,
+
+00:04:18.980 --> 00:04:21.662
+et tu vois cinq échecs, jamais les mêmes.
+
+00:04:22.262 --> 00:04:25.780
+La solution n'est pas de ralentir, c'est d'isoler.
+
+00:04:25.780 --> 00:04:28.040
+Chaque test crée son client, son panier,
+
+00:04:28.040 --> 00:04:33.280
+son fichier. Avant d'installer pabot, lance donc ta suite dans un ordre aléatoire.
+
+00:04:33.280 --> 00:04:35.154
+Si elle reste verte, tu es prêt.
+
+00:04:36.154 --> 00:04:38.979
+Voici comment je procède, étape par étape.
+
+00:04:39.579 --> 00:04:43.840
+D'abord, l'option randomize, qui mélange les suites et les tests.
+
+00:04:43.840 --> 00:04:47.137
+Si un test dépend d'un autre, il finira par tomber.
+
+00:04:47.737 --> 00:04:50.380
+Robot écrit dans le rapport la graine utilisée,
+
+00:04:50.380 --> 00:04:52.880
+un simple nombre. Donne-lui ce nombre,
+
+00:04:52.880 --> 00:04:55.140
+et il rejoue le même ordre.
+
+00:04:55.140 --> 00:04:58.272
+Sans cela, l'échec serait impossible à reproduire.
+
+00:04:58.872 --> 00:05:01.000
+Ensuite, peu de processus.
+
+00:05:01.000 --> 00:05:02.860
+Trop de navigateurs saturent la machine,
+
+00:05:02.860 --> 00:05:05.591
+et des tests solides deviennent instables.
+
+00:05:06.191 --> 00:05:08.740
+Et compare le temps attendu, avant et après.
+
+00:05:08.740 --> 00:05:12.118
+S'il ne baisse plus, inutile d'ajouter un processus.
+
+00:05:13.118 --> 00:05:15.660
+Dernière étape, l'intégration continue,
+
+00:05:15.660 --> 00:05:19.940
+la CI. À chaque envoi de code, une machine neuve fait tout le travail,
+
+00:05:19.940 --> 00:05:21.058
+et dit oui ou non.
+
+00:05:21.658 --> 00:05:26.420
+Jenkins, GitLab CI, GitHub Actions, les écrans changent,
+
+00:05:26.420 --> 00:05:28.060
+mais l'idée reste la même.
+
+00:05:28.060 --> 00:05:32.700
+Brancher les tests dans cette chaîne, c'est ce qui bloque une régression avant la production.
+
+00:05:32.700 --> 00:05:37.256
+Une régression, c'est une fonction qui marchait hier et qui ne marche plus aujourd'hui.
+
+00:05:38.256 --> 00:05:40.860
+L'ordre des étapes est important.
+
+00:05:40.860 --> 00:05:43.900
+D'abord, les contrôles qui durent quelques secondes,
+
+00:05:43.900 --> 00:05:47.160
+le style avec Robocop, puis l'exécution à blanc.
+
+00:05:47.160 --> 00:05:50.504
+Pourquoi attendre dix minutes pour découvrir une faute de frappe ?
+
+00:05:51.104 --> 00:05:54.440
+Ensuite, on démarre l'application, on attend qu'elle réponde,
+
+00:05:54.440 --> 00:05:55.861
+et on lance les tests.
+
+00:05:56.461 --> 00:05:59.420
+Et enfin, on garde les rapports, dans tous les cas.
+
+00:05:59.420 --> 00:06:03.177
+Surtout quand cela échoue, car la machine sera effacée juste après.
+
+00:06:04.177 --> 00:06:07.340
+Voici le fichier du projet, un peu raccourci.
+
+00:06:07.340 --> 00:06:11.920
+Je préfère être clair, je ne l'ai pas exécuté sur GitHub pour ce cours.
+
+00:06:11.920 --> 00:06:14.202
+Lis le journal lors de ton premier essai.
+
+00:06:14.802 --> 00:06:18.145
+Quand ? À chaque envoi de code, et à chaque demande de fusion.
+
+00:06:18.745 --> 00:06:22.816
+Où ? Sur une machine Linux neuve, avec une limite de quinze minutes.
+
+00:06:23.416 --> 00:06:26.180
+On récupère le code, on installe Python,
+
+00:06:26.180 --> 00:06:28.620
+puis les paquets, aux mêmes versions que chez toi,
+
+00:06:28.620 --> 00:06:30.793
+grâce au fichier requirements.
+
+00:06:31.394 --> 00:06:35.160
+Les deux contrôles rapides, le style puis l'exécution à blanc.
+
+00:06:35.160 --> 00:06:37.430
+Si l'un des deux échoue, tout s'arrête ici.
+
+00:06:38.030 --> 00:06:42.499
+On démarre le site en arrière-plan, et on insiste jusqu'à ce qu'il réponde.
+
+00:06:43.099 --> 00:06:46.200
+On lance les tests, et on garde les rapports.
+
+00:06:46.200 --> 00:06:48.740
+La condition always est la ligne la plus oubliée.
+
+00:06:48.740 --> 00:06:53.090
+Sans elle, tu perds les preuves exactement le jour où tu en as besoin.
+
+00:06:54.090 --> 00:06:56.720
+Le même principe, avec GitLab.
+
+00:06:56.720 --> 00:07:01.373
+Cet exemple est un modèle à adapter, lui non plus n'a pas été exécuté ici.
+
+00:07:01.973 --> 00:07:04.722
+Une nouveauté, trois machines travaillent en même temps.
+
+00:07:05.322 --> 00:07:10.260
+L'option shard, une part en français, donne à chacune son tiers de la suite.
+
+00:07:10.260 --> 00:07:12.900
+Avec pabot, on accélère donc à deux niveaux,
+
+00:07:12.900 --> 00:07:15.382
+dans la machine, et entre les machines.
+
+00:07:15.982 --> 00:07:18.760
+Et on garde les résultats, toujours.
+
+00:07:18.760 --> 00:07:24.416
+Le format xUnit permet à GitLab d'afficher les échecs directement dans la demande de fusion.
+
+00:07:25.416 --> 00:07:28.400
+Tout lancer à chaque fois n'est pas une bonne idée.
+
+00:07:28.400 --> 00:07:32.419
+Voici un découpage possible, avec des durées données comme exemple.
+
+00:07:33.019 --> 00:07:35.680
+À chaque envoi, les contrôles rapides.
+
+00:07:35.680 --> 00:07:39.007
+Le développeur a sa réponse avant d'avoir changé de sujet.
+
+00:07:39.607 --> 00:07:43.300
+Avant chaque fusion, la série de fumée et les tests d'API.
+
+00:07:43.300 --> 00:07:45.840
+Au-delà d'un quart d'heure, les gens n'attendent plus,
+
+00:07:45.840 --> 00:07:47.749
+et ils fusionnent sans regarder.
+
+00:07:48.349 --> 00:07:52.720
+Et la nuit, la suite complète, dans plusieurs navigateurs si c'est utile.
+
+00:07:52.720 --> 00:07:57.450
+Le matin, l'équipe lit le résultat, et chaque échec reçoit un responsable.
+
+00:07:58.450 --> 00:08:02.380
+Un dernier exercice, un cas d'école, mais très réaliste.
+
+00:08:02.380 --> 00:08:04.480
+La chaîne est toujours verte, et pourtant,
+
+00:08:04.480 --> 00:08:06.285
+des défauts arrivent en production.
+
+00:08:06.285 --> 00:08:10.160
+Un indice. Les deux barres suivies du mot true veulent dire,
+
+00:08:10.160 --> 00:08:12.795
+en cas d'échec, réponds quand même que tout va bien.
+
+00:08:13.395 --> 00:08:16.260
+Mets la vidéo en pause, et écris ta proposition,
+
+00:08:16.260 --> 00:08:19.329
+comme si tu devais la présenter à ton équipe.
+
+00:08:24.329 --> 00:08:26.039
+Quatre actions, dans cet ordre.
+
+00:08:26.639 --> 00:08:30.588
+On retire le mot true. Une alarme débranchée ne protège personne.
+
+00:08:31.188 --> 00:08:34.380
+On garde tout le dossier, avec le journal et les captures.
+
+00:08:34.380 --> 00:08:37.281
+Le rapport seul dit combien, pas pourquoi.
+
+00:08:37.881 --> 00:08:39.820
+On réduit ce qui tourne à chaque fusion,
+
+00:08:39.820 --> 00:08:43.396
+et on déplace le reste la nuit, sur plusieurs machines.
+
+00:08:43.996 --> 00:08:46.360
+Et avant de rendre la chaîne bloquante,
+
+00:08:46.360 --> 00:08:48.280
+on isole les tests instables.
+
+00:08:48.280 --> 00:08:50.640
+Sinon, l'équipe apprendra à la contourner,
+
+00:08:50.640 --> 00:08:52.919
+et tu auras perdu sa confiance.
+
+00:08:53.919 --> 00:08:56.880
+Question. La chaîne affiche le code deux cent cinquante-deux,
+
+00:08:56.880 --> 00:08:59.400
+juste après un renommage des tags.
+
+00:08:59.400 --> 00:09:03.720
+Que s'est-il passé ? Réponse A, deux cent cinquante-deux tests ont échoué.
+
+00:09:03.720 --> 00:09:07.020
+Réponse B, aucun test ne correspond au filtre.
+
+00:09:07.020 --> 00:09:09.287
+Réponse C, le serveur est en panne.
+
+00:09:09.886 --> 00:09:13.035
+Repense au tableau des codes, et prends quelques secondes.
+
+00:09:19.635 --> 00:09:23.460
+C'est la réponse B. Le filtre utilise encore l'ancien tag,
+
+00:09:23.460 --> 00:09:25.380
+donc plus aucun test n'est trouvé.
+
+00:09:25.380 --> 00:09:28.760
+Un grand nombre d'échecs donnerait deux cent cinquante au maximum.
+
+00:09:28.760 --> 00:09:32.060
+Et un serveur en panne donnerait des tests rouges,
+
+00:09:32.060 --> 00:09:34.551
+donc un code égal au nombre d'échecs.
+
+00:09:35.551 --> 00:09:37.460
+Voilà, le cours est terminé.
+
+00:09:37.460 --> 00:09:39.017
+Regarde le chemin parcouru.
+
+00:09:39.617 --> 00:09:42.060
+Tu es parti d'un calcul de deux lignes.
+
+00:09:42.060 --> 00:09:44.320
+Tu sais maintenant écrire des mots-clés clairs,
+
+00:09:44.320 --> 00:09:46.264
+et les ranger dans des ressources.
+
+00:09:46.864 --> 00:09:51.576
+Tu sais tester une page web, une API, et écrire tes propres outils en Python.
+
+00:09:52.176 --> 00:09:54.420
+Et tu sais trouver la cause d'un échec,
+
+00:09:54.420 --> 00:09:56.559
+puis confier tes tests à une machine.
+
+00:09:57.159 --> 00:10:01.320
+Pour la suite, termine les trois TP, puis choisis une application que tu connais,
+
+00:10:01.320 --> 00:10:03.290
+et écris dix tests utiles.
+
+00:10:03.290 --> 00:10:06.220
+Dix seulement, mais que tu peux expliquer un par un.
+
+00:10:06.220 --> 00:10:10.280
+C'est ce qui convaincra un recruteur, bien plus qu'une longue liste d'outils.
+
+00:10:10.280 --> 00:10:12.900
+C'était Idriss Kriouile. Merci de ta confiance,
+
+00:10:12.900 --> 00:10:14.147
+et bons tests.

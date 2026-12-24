@@ -1,0 +1,565 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:07.200
+Dans ce module, on installe tout ce qu'il faut pour travailler,
+
+00:00:07.200 --> 00:00:09.640
+sous Windows, avec PowerShell.
+
+00:00:09.640 --> 00:00:13.100
+Tu vas voir chaque commande, et surtout ce qu'elle doit répondre.
+
+00:00:13.100 --> 00:00:16.707
+Et quand elle répond autre chose, on apprendra à lire le message.
+
+00:00:17.707 --> 00:00:20.120
+On va avancer en cinq étapes.
+
+00:00:20.120 --> 00:00:23.195
+Prends le temps de faire chacune avant de passer à la suivante.
+
+00:00:23.795 --> 00:00:26.900
+D'abord, on contrôle ce qui est déjà sur ta machine.
+
+00:00:26.900 --> 00:00:30.838
+Beaucoup de problèmes d'installation viennent d'un prérequis oublié.
+
+00:00:31.439 --> 00:00:35.100
+Ensuite, on crée un dossier Python réservé à ce projet.
+
+00:00:35.100 --> 00:00:38.017
+Il ne touchera à rien d'autre sur ton ordinateur.
+
+00:00:38.617 --> 00:00:41.900
+Puis on installe Robot Framework et ses bibliothèques,
+
+00:00:41.900 --> 00:00:44.242
+avec des versions fixées à l'avance.
+
+00:00:44.842 --> 00:00:48.078
+On démarre la petite boutique que nos tests vont visiter.
+
+00:00:48.678 --> 00:00:52.760
+Et on termine par le plus utile, trois pannes que j'ai provoquées exprès,
+
+00:00:52.760 --> 00:00:55.327
+avec leur vrai message et leur solution.
+
+00:00:56.327 --> 00:00:59.780
+Avant de taper une commande, regarde l'ensemble.
+
+00:00:59.780 --> 00:01:02.200
+Tes fichiers de tests sont lus par Robot Framework,
+
+00:01:02.200 --> 00:01:03.677
+qui tourne dans Python.
+
+00:01:04.277 --> 00:01:08.600
+Pour piloter un navigateur, Robot passe par SeleniumLibrary.
+
+00:01:08.600 --> 00:01:11.160
+Elle parle à un petit programme, ChromeDriver,
+
+00:01:11.160 --> 00:01:13.640
+qui transmet les ordres à Chrome.
+
+00:01:13.640 --> 00:01:16.300
+Tu n'as pas à télécharger ce programme toi-même,
+
+00:01:16.300 --> 00:01:18.638
+Selenium s'en occupe au premier test.
+
+00:01:19.238 --> 00:01:22.380
+Pour appeler l'API, Robot passe par RequestsLibrary,
+
+00:01:22.380 --> 00:01:26.860
+sans aucun navigateur. Et les deux chemins arrivent au même endroit,
+
+00:01:26.860 --> 00:01:29.931
+la boutique, un petit serveur écrit avec Node.
+
+00:01:30.931 --> 00:01:35.020
+Voici les versions exactes utilisées pour préparer ce cours.
+
+00:01:35.020 --> 00:01:37.990
+Tous les exemples ont été exécutés avec elles.
+
+00:01:38.590 --> 00:01:41.140
+Python en version trois point onze.
+
+00:01:41.140 --> 00:01:43.380
+Une version plus récente peut marcher,
+
+00:01:43.380 --> 00:01:45.620
+mais je ne l'ai pas vérifiée pour ce projet,
+
+00:01:45.620 --> 00:01:47.201
+donc commence avec celle-ci.
+
+00:01:47.801 --> 00:01:50.420
+Robot Framework en version sept point cinq,
+
+00:01:50.420 --> 00:01:53.220
+et ses deux bibliothèques, une pour le web,
+
+00:01:53.220 --> 00:01:54.124
+une pour les API.
+
+00:01:54.724 --> 00:01:57.640
+Pabot servira à lancer les tests en parallèle,
+
+00:01:57.640 --> 00:02:00.720
+et Robocop à contrôler le style de nos fichiers.
+
+00:02:00.720 --> 00:02:03.915
+On les installe maintenant, on les utilisera plus tard.
+
+00:02:04.515 --> 00:02:07.420
+Et Node, uniquement pour faire tourner le site.
+
+00:02:07.420 --> 00:02:09.980
+Une version vingt ou plus récente suffit.
+
+00:02:09.980 --> 00:02:13.420
+Il te faut aussi Google Chrome, dans sa version normale.
+
+00:02:14.420 --> 00:02:18.208
+Ouvre PowerShell. Tu n'as pas besoin des droits d'administrateur.
+
+00:02:18.808 --> 00:02:22.340
+La première commande liste les versions de Python installées.
+
+00:02:22.340 --> 00:02:25.380
+L'étoile marque celle qui est utilisée par défaut.
+
+00:02:25.380 --> 00:02:27.700
+Ici, c'est la trois point quatorze.
+
+00:02:27.700 --> 00:02:30.900
+C'est un piège classique, car si on ne précise rien,
+
+00:02:30.900 --> 00:02:33.014
+on installe tout dans la mauvaise version.
+
+00:02:33.614 --> 00:02:37.360
+C'est pour cela que je demande explicitement la trois point onze.
+
+00:02:37.360 --> 00:02:39.480
+Elle répond, donc elle est bien là.
+
+00:02:39.480 --> 00:02:43.040
+Si elle manque, installe-la depuis le site officiel de Python,
+
+00:02:43.040 --> 00:02:45.165
+puis ferme et rouvre PowerShell.
+
+00:02:45.765 --> 00:02:48.780
+Même contrôle pour Node. Un numéro s'affiche,
+
+00:02:48.780 --> 00:02:51.560
+tout va bien. Si la commande est inconnue,
+
+00:02:51.560 --> 00:02:54.586
+installe la version recommandée, puis rouvre la fenêtre.
+
+00:02:55.586 --> 00:02:59.100
+Avant d'installer, un mot sur l'environnement virtuel.
+
+00:02:59.100 --> 00:03:03.849
+C'est un dossier, dans ton projet, qui contient son propre Python et ses propres paquets.
+
+00:03:04.449 --> 00:03:07.200
+Pourquoi s'embêter ? Imagine deux projets.
+
+00:03:07.200 --> 00:03:09.560
+L'un veut Robot Framework en version six,
+
+00:03:09.560 --> 00:03:12.160
+l'autre en version sept. Sans isolation,
+
+00:03:12.160 --> 00:03:13.740
+le second casse le premier.
+
+00:03:13.740 --> 00:03:16.720
+Avec un environnement par projet, ils s'ignorent.
+
+00:03:16.720 --> 00:03:19.932
+Et pour tout désinstaller, tu supprimes un dossier, c'est fini.
+
+00:03:20.932 --> 00:03:24.440
+Place-toi dans le dossier du projet, puis crée l'environnement.
+
+00:03:24.440 --> 00:03:27.680
+La deuxième commande n'affiche rien, et c'est normal.
+
+00:03:27.680 --> 00:03:29.983
+Elle prend quelques secondes et elle rend la main.
+
+00:03:30.583 --> 00:03:34.740
+Le fichier requirements point t x t donne la liste des paquets,
+
+00:03:34.740 --> 00:03:37.840
+avec leur version exacte après deux signes égal.
+
+00:03:37.840 --> 00:03:43.300
+C'est grâce à lui que ton collègue et la machine d'intégration continue auront exactement
+
+00:03:43.300 --> 00:03:45.070
+la même installation que toi.
+
+00:03:45.670 --> 00:03:48.820
+On installe avec le Python du dossier virtuel.
+
+00:03:48.820 --> 00:03:51.495
+Regarde bien le début de la ligne, point venv,
+
+00:03:51.495 --> 00:03:54.340
+Scripts, python. Tout au long du cours,
+
+00:03:54.340 --> 00:03:56.018
+c'est ce Python là qu'on appelle.
+
+00:03:56.618 --> 00:03:59.300
+La sortie est longue, je l'ai raccourcie.
+
+00:03:59.300 --> 00:04:01.480
+Ce qui compte, c'est la dernière ligne,
+
+00:04:01.480 --> 00:04:04.860
+Successfully installed. Tu y trouveras nos cinq paquets,
+
+00:04:04.860 --> 00:04:07.800
+et d'autres que tu n'as pas demandés, comme Selenium.
+
+00:04:07.800 --> 00:04:10.659
+Ce sont des dépendances, pip les ajoute tout seul.
+
+00:04:11.659 --> 00:04:14.300
+On ne croit jamais une installation sur parole,
+
+00:04:14.300 --> 00:04:16.924
+on la vérifie. Trois commandes suffisent.
+
+00:04:17.524 --> 00:04:20.320
+La première demande sa version à Robot.
+
+00:04:20.320 --> 00:04:22.740
+La réponse contient deux informations,
+
+00:04:22.740 --> 00:04:25.860
+la version de Robot et celle du Python utilisé.
+
+00:04:25.860 --> 00:04:27.880
+Les deux doivent correspondre au tableau.
+
+00:04:28.480 --> 00:04:31.920
+La deuxième contrôle que les paquets sont compatibles entre eux.
+
+00:04:31.920 --> 00:04:34.796
+La phrase dit qu'aucune dépendance n'est cassée.
+
+00:04:35.396 --> 00:04:38.240
+La troisième est la plus intéressante.
+
+00:04:38.240 --> 00:04:42.346
+Elle demande à Robot de charger SeleniumLibrary et de donner sa version.
+
+00:04:42.346 --> 00:04:45.280
+Voir un paquet dans une liste, c'est bien.
+
+00:04:45.280 --> 00:04:47.807
+Réussir à le charger, c'est une vraie preuve.
+
+00:04:48.807 --> 00:04:51.200
+Ouvre une deuxième fenêtre PowerShell,
+
+00:04:51.200 --> 00:04:54.060
+dans le même dossier, et lance le site.
+
+00:04:54.060 --> 00:04:57.287
+Il affiche son adresse, sur le port quatre mille trois cents.
+
+00:04:57.887 --> 00:04:59.540
+La commande ne rend pas la main.
+
+00:04:59.540 --> 00:05:02.400
+Ce n'est pas un blocage, c'est un serveur,
+
+00:05:02.400 --> 00:05:06.660
+il attend des visiteurs. Laisse cette fenêtre ouverte pendant tout le travail.
+
+00:05:06.660 --> 00:05:09.240
+Pour arrêter le site, tu feras Contrôle C.
+
+00:05:09.240 --> 00:05:11.320
+Et si tes tests échouent tous d'un coup,
+
+00:05:11.320 --> 00:05:15.576
+la première question sera toujours, est-ce que cette fenêtre est encore ouverte ?
+
+00:05:16.576 --> 00:05:20.272
+Ouvre l'adresse dans ton navigateur, et tu dois voir cette page.
+
+00:05:20.872 --> 00:05:25.125
+Deux champs et un bouton. Ce sont eux que nos tests vont remplir et cliquer.
+
+00:05:25.725 --> 00:05:27.800
+Un compte d'essai est écrit en bas.
+
+00:05:27.800 --> 00:05:30.200
+Il est fictif et ne sert qu'ici.
+
+00:05:30.200 --> 00:05:32.960
+Dans un vrai projet, un mot de passe ne s'affiche jamais,
+
+00:05:32.960 --> 00:05:35.117
+et on ne l'écrit jamais dans le code.
+
+00:05:36.117 --> 00:05:38.720
+Profitons-en pour visiter le projet.
+
+00:05:38.720 --> 00:05:41.555
+Tu retrouveras cette organisation dans beaucoup d'équipes.
+
+00:05:42.155 --> 00:05:46.060
+Les trois dossiers importants suivent les couches du premier module.
+
+00:05:46.060 --> 00:05:49.560
+Les tests d'un côté, les mots-clés partagés dans resources,
+
+00:05:49.560 --> 00:05:52.219
+et le code Python dans libraries.
+
+00:05:52.819 --> 00:05:56.060
+Le site et les données ont chacun leur dossier.
+
+00:05:56.060 --> 00:06:00.947
+Un testeur peut ajouter un cas dans un fichier de données sans ouvrir un seul test.
+
+00:06:01.547 --> 00:06:04.920
+Et le dossier point venv reste sur ta machine.
+
+00:06:04.920 --> 00:06:10.041
+On ne l'envoie jamais dans Git, car il est lourd et il se reconstruit avec une seule commande.
+
+00:06:11.041 --> 00:06:15.120
+Tu peux écrire tes tests dans n'importe quel éditeur de texte.
+
+00:06:15.120 --> 00:06:19.298
+Je te conseille VS Code, gratuit, avec l'extension RobotCode.
+
+00:06:19.898 --> 00:06:24.199
+Elle colore les sections et complète les noms de mots-clés pendant que tu tapes.
+
+00:06:24.799 --> 00:06:28.520
+Elle souligne aussi les erreurs avant même de lancer le test,
+
+00:06:28.520 --> 00:06:30.919
+par exemple un mot-clé mal orthographié.
+
+00:06:31.519 --> 00:06:33.900
+Un seul réglage est nécessaire.
+
+00:06:33.900 --> 00:06:38.720
+Dans la palette de commandes, choisis l'interpréteur Python du dossier point venv.
+
+00:06:38.720 --> 00:06:41.200
+Sinon, l'éditeur soulignera tout en rouge,
+
+00:06:41.200 --> 00:06:43.198
+alors que tes tests sont justes.
+
+00:06:44.198 --> 00:06:47.120
+Passons aux pannes. Voici la plus fréquente.
+
+00:06:47.120 --> 00:06:51.920
+Tu viens d'installer Robot, et on te répond qu'aucun module nommé robot n'existe.
+
+00:06:51.920 --> 00:06:53.553
+On a envie de tout réinstaller.
+
+00:06:54.153 --> 00:06:57.960
+Ne réinstalle rien, et lis le chemin au début du message.
+
+00:06:57.960 --> 00:07:00.520
+C'est le Python général de Windows qui répond,
+
+00:07:00.520 --> 00:07:02.769
+pas celui de ton dossier point venv.
+
+00:07:02.769 --> 00:07:05.925
+Robot est bien installé, mais dans une autre maison.
+
+00:07:06.525 --> 00:07:10.271
+La solution, c'est de commencer la commande par point venv,
+
+00:07:10.271 --> 00:07:14.829
+Scripts, python. Un seul réflexe, et cette panne disparaît pour toujours.
+
+00:07:15.829 --> 00:07:19.220
+Beaucoup de tutoriels demandent d'activer l'environnement.
+
+00:07:19.220 --> 00:07:22.480
+Sur un Windows normal, voici ce qui arrive.
+
+00:07:22.480 --> 00:07:26.202
+PowerShell refuse, car l'exécution de scripts est désactivée.
+
+00:07:26.802 --> 00:07:31.240
+Sur Internet, on te conseillera de baisser la sécurité de Windows.
+
+00:07:31.240 --> 00:07:35.160
+Ce n'est pas nécessaire. L'activation est un simple confort,
+
+00:07:35.160 --> 00:07:37.520
+elle évite de taper le chemin complet.
+
+00:07:37.520 --> 00:07:40.480
+Si tu appelles directement le Python du dossier virtuel,
+
+00:07:40.480 --> 00:07:44.226
+comme dans ce cours, tu n'as jamais besoin d'activer quoi que ce soit.
+
+00:07:45.226 --> 00:07:48.220
+Troisième panne, le site refuse de démarrer.
+
+00:07:48.220 --> 00:07:51.160
+Le message dit que l'adresse est déjà utilisée.
+
+00:07:51.160 --> 00:07:54.760
+Le plus souvent, le site tourne déjà dans une autre fenêtre.
+
+00:07:54.760 --> 00:07:56.801
+Garde celle-là, et tout va bien.
+
+00:07:57.401 --> 00:08:00.223
+Si c'est un autre programme qui occupe le port,
+
+00:08:00.223 --> 00:08:03.080
+choisis un autre numéro avec la variable PORT,
+
+00:08:03.080 --> 00:08:04.691
+pour cette fenêtre seulement.
+
+00:08:05.291 --> 00:08:09.140
+Mais attention, tes tests, eux, cherchent toujours l'ancienne adresse.
+
+00:08:09.140 --> 00:08:14.243
+Dans la fenêtre des tests, donne-leur la nouvelle avec la variable BOUTIQUE URL.
+
+00:08:14.243 --> 00:08:19.249
+Oublier cette ligne, c'est voir tous les tests web échouer sur un refus de connexion.
+
+00:08:20.249 --> 00:08:23.640
+Un collègue t'appelle et dit, mon test ne marche pas.
+
+00:08:23.640 --> 00:08:25.960
+Ne regarde pas son test tout de suite.
+
+00:08:25.960 --> 00:08:27.817
+Va du plus simple au plus précis.
+
+00:08:28.417 --> 00:08:31.562
+Première question, est-ce que Robot donne sa version ?
+
+00:08:31.562 --> 00:08:35.336
+Si non, c'est un problème de Python, et le test n'y est pour rien.
+
+00:08:35.936 --> 00:08:39.420
+Deuxième question, est-ce qu'un test sans navigateur passe ?
+
+00:08:39.420 --> 00:08:42.448
+Si non, regarde les paquets ou l'écriture du fichier.
+
+00:08:43.048 --> 00:08:45.700
+Troisième question, est-ce que le site répond ?
+
+00:08:45.700 --> 00:08:47.580
+Une fenêtre fermée ou un mauvais port,
+
+00:08:47.580 --> 00:08:48.876
+et tout s'arrête là.
+
+00:08:49.476 --> 00:08:53.720
+Seulement après ces trois contrôles, on ouvre le journal du test.
+
+00:08:53.720 --> 00:08:58.629
+Chaque étape élimine une cause, et tu évites une heure de recherche au mauvais endroit.
+
+00:08:59.629 --> 00:09:02.240
+Question. Après une installation réussie,
+
+00:09:02.240 --> 00:09:05.300
+la commande répond qu'aucun module robot n'existe.
+
+00:09:05.300 --> 00:09:08.498
+Que fais-tu ? Réponse A, réinstaller tous les paquets.
+
+00:09:08.498 --> 00:09:11.554
+Réponse B, désinstaller l'autre version de Python.
+
+00:09:11.554 --> 00:09:14.430
+Réponse C, appeler le Python du dossier virtuel.
+
+00:09:15.030 --> 00:09:18.504
+Pense à la première panne du module, et prends quelques secondes.
+
+00:09:25.104 --> 00:09:28.800
+C'est la réponse C. Les paquets sont dans le dossier virtuel,
+
+00:09:28.800 --> 00:09:30.603
+il faut donc appeler son Python.
+
+00:09:30.603 --> 00:09:34.380
+Réinstaller ne changerait rien, tu recommencerais avec le même oubli.
+
+00:09:34.380 --> 00:09:37.460
+Et l'autre version de Python ne gêne personne,
+
+00:09:37.460 --> 00:09:38.360
+elle peut rester.
+
+00:09:39.360 --> 00:09:43.220
+C'est ton tour. Suis le premier TP fourni avec le cours,
+
+00:09:43.220 --> 00:09:46.000
+il reprend chaque commande avec son explication.
+
+00:09:46.000 --> 00:09:49.160
+Ensuite, provoque toi-même la panne du port occupé.
+
+00:09:49.160 --> 00:09:52.097
+Une panne qu'on a déjà créée ne fait plus jamais peur.
+
+00:09:52.697 --> 00:09:56.100
+Mets la vidéo en pause, fais l'installation complète,
+
+00:09:56.100 --> 00:09:58.645
+et reviens quand Robot t'a donné sa version.
+
+00:10:03.645 --> 00:10:06.580
+Récapitulons. Chaque projet a son environnement,
+
+00:10:06.580 --> 00:10:10.714
+et le fichier requirements fixe les versions pour toute l'équipe.
+
+00:10:11.314 --> 00:10:14.500
+On appelle toujours le Python du dossier virtuel.
+
+00:10:14.500 --> 00:10:16.839
+C'est la réponse à la panne la plus courante.
+
+00:10:17.439 --> 00:10:21.910
+On vérifie chaque étape avec une commande qui répond quelque chose de précis.
+
+00:10:22.510 --> 00:10:25.800
+Dans le prochain module, on écrit un premier test,
+
+00:10:25.800 --> 00:10:29.160
+on le voit passer, et surtout, on apprend à le voir échouer.
+
+00:10:29.160 --> 00:10:30.452
+À tout de suite.

@@ -1,0 +1,586 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.140
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.140 --> 00:00:06.600
+Écrire des tests, c'est la moitié du métier.
+
+00:00:06.600 --> 00:00:09.380
+L'autre moitié commence quand l'un d'eux passe au rouge.
+
+00:00:09.380 --> 00:00:11.380
+Certains cherchent pendant deux heures,
+
+00:00:11.380 --> 00:00:13.180
+d'autres trouvent en cinq minutes.
+
+00:00:13.180 --> 00:00:15.820
+La différence n'est pas le talent, c'est la méthode.
+
+00:00:15.820 --> 00:00:18.389
+Je te donne la mienne, sur des échecs réels.
+
+00:00:19.389 --> 00:00:22.360
+Après chaque exécution, Robot laisse des preuves.
+
+00:00:22.360 --> 00:00:23.787
+Chacune a son public.
+
+00:00:24.387 --> 00:00:26.140
+Le rapport, pour l'équipe.
+
+00:00:26.140 --> 00:00:28.891
+Combien de tests, combien d'échecs, combien de temps.
+
+00:00:29.491 --> 00:00:32.460
+Le journal, pour toi. Il contient chaque mot-clé,
+
+00:00:32.460 --> 00:00:34.080
+chaque valeur, chaque durée.
+
+00:00:34.080 --> 00:00:36.257
+C'est ton principal outil de travail.
+
+00:00:36.857 --> 00:00:39.460
+Le fichier output, pour les machines.
+
+00:00:39.460 --> 00:00:41.780
+Il permet de reconstruire les deux autres,
+
+00:00:41.780 --> 00:00:44.180
+et de relancer seulement les échecs.
+
+00:00:44.780 --> 00:00:50.860
+Et la capture d'écran, prise automatiquement par SeleniumLibrary au moment exact de l'échec.
+
+00:00:50.860 --> 00:00:52.995
+Une image évite souvent dix questions.
+
+00:00:53.995 --> 00:00:56.420
+Voici un échec que j'ai préparé.
+
+00:00:56.420 --> 00:00:58.270
+On va l'étudier du début à la fin.
+
+00:00:58.870 --> 00:01:00.880
+Le message dit deux choses.
+
+00:01:00.880 --> 00:01:06.180
+Should have been, le texte aurait dû être quatre-vingt-dix-neuf euros quatre-vingt-dix.
+
+00:01:06.180 --> 00:01:09.881
+But it was, mais il était quatre-vingt-dix-neuf euros quatre-vingts.
+
+00:01:09.881 --> 00:01:11.131
+Dix centimes d'écart.
+
+00:01:11.731 --> 00:01:15.020
+L'autre test passe. Cette information compte.
+
+00:01:15.020 --> 00:01:17.640
+Le site répond, le navigateur s'ouvre,
+
+00:01:17.640 --> 00:01:20.880
+l'installation est bonne. Si les deux avaient échoué,
+
+00:01:20.880 --> 00:01:22.868
+j'aurais d'abord soupçonné l'environnement.
+
+00:01:23.468 --> 00:01:25.940
+Avant de toucher au code, pose-toi la question.
+
+00:01:25.940 --> 00:01:28.120
+Qui a tort, le site ou le test ?
+
+00:01:28.120 --> 00:01:29.836
+Pour l'instant, on ne sait pas.
+
+00:01:30.836 --> 00:01:33.595
+Le rapport ne laisse aucun doute, le fond est rouge.
+
+00:01:34.195 --> 00:01:39.060
+En haut, le résumé, un test en échec, avec la durée et un lien vers le journal.
+
+00:01:39.660 --> 00:01:42.280
+En bas, les barres montrent la moitié en vert,
+
+00:01:42.280 --> 00:01:45.120
+la moitié en rouge. Clique sur le nom de la suite,
+
+00:01:45.120 --> 00:01:47.900
+et tu arrives directement dans le journal,
+
+00:01:47.900 --> 00:01:51.001
+à l'endroit de l'échec. C'est là que l'enquête commence.
+
+00:01:52.001 --> 00:01:54.806
+Dans le journal, tu n'as presque rien à faire.
+
+00:01:54.806 --> 00:01:57.790
+Robot a déjà déplié le chemin qui mène à l'erreur.
+
+00:01:58.390 --> 00:02:00.745
+Le message est répété en haut du test.
+
+00:02:01.345 --> 00:02:05.280
+Les étapes vertes, juste avant, racontent le contexte.
+
+00:02:05.280 --> 00:02:08.740
+La page a été ouverte, deux claviers ont été ajoutés,
+
+00:02:08.740 --> 00:02:11.210
+le panier est affiché. Tout s'est bien passé.
+
+00:02:11.810 --> 00:02:14.940
+Et voici l'étape rouge, le total doit être.
+
+00:02:14.940 --> 00:02:18.180
+Juste en dessous, le mot-clé technique qui a échoué.
+
+00:02:18.180 --> 00:02:22.389
+Du métier vers la technique, le problème est localisé en trois secondes.
+
+00:02:23.389 --> 00:02:26.739
+La capture prise automatiquement va nous départager.
+
+00:02:27.339 --> 00:02:31.460
+Deux claviers. Un clavier coûte quarante-neuf euros quatre-vingt-dix.
+
+00:02:31.460 --> 00:02:35.185
+Deux fois ce prix, cela fait quatre-vingt-dix-neuf euros quatre-vingts.
+
+00:02:35.785 --> 00:02:38.700
+Et la page affiche exactement cela.
+
+00:02:38.700 --> 00:02:41.080
+Le site a raison, le test a tort.
+
+00:02:41.080 --> 00:02:43.520
+J'avais écrit une mauvaise valeur attendue.
+
+00:02:43.520 --> 00:02:47.151
+On corrige le test, on relance, et on vérifie qu'il passe.
+
+00:02:48.151 --> 00:02:50.561
+Tous les échecs se rangent dans ce petit schéma.
+
+00:02:51.161 --> 00:02:54.898
+Première question, la page respecte-t-elle la règle métier ?
+
+00:02:54.898 --> 00:02:57.440
+Si non, bravo, ton test a trouvé un défaut.
+
+00:02:57.440 --> 00:03:00.657
+Ouvre une anomalie, avec le message et la capture.
+
+00:03:01.257 --> 00:03:04.460
+Si la page est juste, regarde la valeur attendue.
+
+00:03:04.460 --> 00:03:07.081
+Si elle est fausse, corrige le test, comme ici.
+
+00:03:07.681 --> 00:03:10.960
+Et si les deux sont justes, le problème est ailleurs.
+
+00:03:10.960 --> 00:03:14.360
+Une attente oubliée, une donnée modifiée par un autre test,
+
+00:03:14.360 --> 00:03:15.738
+une machine différente.
+
+00:03:16.338 --> 00:03:20.920
+Un avertissement. Changer la valeur attendue fait toujours passer le test.
+
+00:03:20.920 --> 00:03:23.680
+Ne le fais que si la règle métier te donne raison.
+
+00:03:23.680 --> 00:03:25.803
+Sinon, tu viens d'effacer un défaut.
+
+00:03:26.803 --> 00:03:29.300
+Voici l'ordre que je te demande de suivre,
+
+00:03:29.300 --> 00:03:30.582
+toujours le même.
+
+00:03:31.181 --> 00:03:33.260
+Le premier message d'abord.
+
+00:03:33.260 --> 00:03:35.482
+Les suivants sont souvent des conséquences.
+
+00:03:36.082 --> 00:03:39.595
+Ensuite le journal, pour savoir à quelle étape on se trouve.
+
+00:03:40.196 --> 00:03:43.200
+La capture, pour voir ce que voyait le navigateur.
+
+00:03:43.800 --> 00:03:45.380
+Puis les étapes précédentes.
+
+00:03:45.380 --> 00:03:50.770
+Une page vide au moment du contrôle, c'est peut-être un ajout au panier qui n'a rien ajouté.
+
+00:03:51.370 --> 00:03:55.180
+Et le code en dernier. Beaucoup de débutants commencent par là.
+
+00:03:55.180 --> 00:03:59.921
+Ils changent trois lignes au hasard, et ils ajoutent un deuxième problème au premier.
+
+00:04:00.921 --> 00:04:04.020
+Parfois, le journal ordinaire ne suffit pas.
+
+00:04:04.020 --> 00:04:08.788
+On relance alors ce seul test, avec l'option log level et la valeur trace.
+
+00:04:09.388 --> 00:04:13.318
+Une liste apparaît en haut à droite, pour choisir le niveau de détail.
+
+00:04:13.918 --> 00:04:17.440
+On voit désormais tous les échanges avec le navigateur.
+
+00:04:17.440 --> 00:04:21.640
+Ici, la réponse brute contient quatre-vingt-dix-neuf euros quatre-vingts.
+
+00:04:21.640 --> 00:04:25.019
+Aucun doute possible, c'est bien ce que la page a renvoyé.
+
+00:04:25.619 --> 00:04:29.680
+Attention, à ce niveau, les valeurs des arguments sont écrites,
+
+00:04:29.680 --> 00:04:33.844
+mots de passe compris. N'envoie jamais un tel journal sans l'avoir relu.
+
+00:04:34.844 --> 00:04:37.540
+Quand la cause résiste, ajoute des indices.
+
+00:04:37.540 --> 00:04:38.627
+Voici mes préférés.
+
+00:04:39.227 --> 00:04:42.360
+Écrire une valeur dans la console, au milieu du test.
+
+00:04:42.360 --> 00:04:45.280
+C'est rapide, et cela répond à la question,
+
+00:04:45.280 --> 00:04:48.191
+est-ce que ma variable contient ce que je crois ?
+
+00:04:48.791 --> 00:04:51.340
+Prendre une photo de la page à une étape choisie,
+
+00:04:51.340 --> 00:04:53.043
+sans attendre l'échec.
+
+00:04:53.643 --> 00:04:58.820
+Lancer le navigateur avec sa fenêtre, en changeant la variable navigateur.
+
+00:04:58.820 --> 00:05:01.320
+On voit parfois un menu recouvrir un bouton,
+
+00:05:01.320 --> 00:05:02.586
+et tout s'explique.
+
+00:05:03.186 --> 00:05:05.480
+Et travailler sur un seul test à la fois.
+
+00:05:05.480 --> 00:05:08.540
+Quand tu as trouvé, retire toutes ces aides.
+
+00:05:08.540 --> 00:05:11.303
+Elles n'ont rien à faire dans le code que tu partages.
+
+00:05:12.303 --> 00:05:15.540
+Un outil trop peu utilisé, l'option dry run,
+
+00:05:15.540 --> 00:05:19.580
+l'exécution à blanc. Robot lit tout, contrôle les noms et les arguments,
+
+00:05:19.580 --> 00:05:20.953
+mais n'exécute rien.
+
+00:05:21.553 --> 00:05:26.280
+Sur notre fichier de pannes, il trouve l'argument oublié et la phrase inconnue,
+
+00:05:26.280 --> 00:05:28.292
+sans navigateur et sans serveur.
+
+00:05:28.892 --> 00:05:31.920
+En revanche, la remise impossible est verte.
+
+00:05:31.920 --> 00:05:35.720
+Normal, il faut exécuter le calcul pour voir le problème.
+
+00:05:35.720 --> 00:05:39.220
+Un dry run entièrement vert ne prouve donc rien sur l'application.
+
+00:05:39.220 --> 00:05:42.400
+Il prouve seulement que tes fichiers sont bien écrits.
+
+00:05:42.400 --> 00:05:44.765
+C'est déjà beaucoup, en quelques secondes.
+
+00:05:45.765 --> 00:05:48.480
+Parlons du problème le plus usant du métier,
+
+00:05:48.480 --> 00:05:51.320
+le test instable, flaky en anglais.
+
+00:05:51.320 --> 00:05:53.320
+Il est vert le matin, rouge l'après-midi,
+
+00:05:53.320 --> 00:05:54.687
+et vert le soir.
+
+00:05:55.287 --> 00:05:57.220
+Son vrai danger est humain.
+
+00:05:57.220 --> 00:05:59.520
+L'équipe s'habitue. Quand le rouge apparaît,
+
+00:05:59.520 --> 00:06:01.720
+quelqu'un dit, relance, c'est encore lui.
+
+00:06:01.720 --> 00:06:05.014
+Et le jour où le défaut est réel, on relance aussi.
+
+00:06:06.014 --> 00:06:08.120
+Un test instable n'est pas magique.
+
+00:06:08.120 --> 00:06:11.802
+Il a une cause, et son comportement te met sur la piste.
+
+00:06:12.402 --> 00:06:14.860
+S'il échoue quand la machine travaille beaucoup,
+
+00:06:14.860 --> 00:06:17.293
+cherche une attente oubliée ou une pause fixe.
+
+00:06:17.893 --> 00:06:21.100
+S'il échoue tout seul et passe avec les autres,
+
+00:06:21.100 --> 00:06:23.120
+il dépend d'un test précédent.
+
+00:06:23.120 --> 00:06:25.260
+Lance la suite dans un ordre aléatoire,
+
+00:06:25.260 --> 00:06:27.390
+et tu le verras tout de suite.
+
+00:06:27.990 --> 00:06:32.721
+S'il échoue seulement en parallèle, deux tests utilisent la même donnée au même moment.
+
+00:06:33.321 --> 00:06:36.620
+Et s'il échoue certains jours, regarde les dates.
+
+00:06:36.620 --> 00:06:40.580
+Un test qui compare avec aujourd'hui peut échouer pendant une heure chaque nuit,
+
+00:06:40.580 --> 00:06:42.324
+à cause du fuseau horaire.
+
+00:06:43.324 --> 00:06:46.440
+Robot sait relancer seulement les tests en échec.
+
+00:06:46.440 --> 00:06:49.480
+Pour la place, j'écris ici robot tout court,
+
+00:06:49.480 --> 00:06:51.022
+à la place du chemin complet.
+
+00:06:51.622 --> 00:06:53.780
+Premier passage, un test échoue.
+
+00:06:53.780 --> 00:06:55.239
+Je l'ai fabriqué pour cela.
+
+00:06:55.839 --> 00:06:57.867
+Deuxième commande, rerun failed.
+
+00:06:57.867 --> 00:07:02.340
+Robot lit le premier résultat, et ne rejoue que le test rouge.
+
+00:07:02.340 --> 00:07:06.165
+On écrit dans d'autres fichiers, pour ne pas effacer la première preuve.
+
+00:07:06.765 --> 00:07:09.620
+Troisième commande, rebot, avec un e.
+
+00:07:09.620 --> 00:07:14.351
+Il n'exécute aucun test. Il fusionne les deux résultats dans un seul rapport.
+
+00:07:15.351 --> 00:07:19.680
+Voici le circuit complet. Si la première exécution est verte,
+
+00:07:19.680 --> 00:07:21.310
+le rapport part directement.
+
+00:07:21.910 --> 00:07:24.700
+S'il y a des échecs, on relance seulement ceux-là,
+
+00:07:24.700 --> 00:07:25.743
+puis on fusionne.
+
+00:07:26.343 --> 00:07:29.720
+Et surtout, on remplit la liste des tests instables.
+
+00:07:29.720 --> 00:07:32.180
+Beaucoup d'équipes oublient cette dernière flèche,
+
+00:07:32.180 --> 00:07:34.130
+et c'est pourtant la plus importante.
+
+00:07:35.130 --> 00:07:37.081
+Et regarde ce que fait la fusion.
+
+00:07:37.681 --> 00:07:39.560
+Le nouveau statut est vert.
+
+00:07:39.560 --> 00:07:42.800
+Mais l'ancien statut et l'ancien message sont toujours là.
+
+00:07:42.800 --> 00:07:45.324
+L'échec n'est pas effacé, il est documenté.
+
+00:07:45.924 --> 00:07:49.540
+C'est la bonne attitude. Relancer donne une information,
+
+00:07:49.540 --> 00:07:53.620
+pas une solution. Chaque test sauvé par une relance va dans une liste,
+
+00:07:53.620 --> 00:07:56.460
+avec une personne responsable et une date.
+
+00:07:56.460 --> 00:07:58.925
+Sinon, tu caches la poussière sous le tapis.
+
+00:07:59.925 --> 00:08:03.000
+Pour finir, un outil avancé, le listener,
+
+00:08:03.000 --> 00:08:07.348
+celui qui écoute. C'est une classe Python que Robot prévient à chaque événement.
+
+00:08:07.948 --> 00:08:11.140
+Ici, à la fin de chaque test, on mesure la durée.
+
+00:08:11.140 --> 00:08:13.460
+Si elle dépasse un seuil, on garde le nom,
+
+00:08:13.460 --> 00:08:16.104
+et on ajoute même un tag dans le rapport.
+
+00:08:16.704 --> 00:08:19.500
+À la fermeture, on affiche la liste.
+
+00:08:19.500 --> 00:08:22.980
+Sur ma machine, avec un seuil de huit dixièmes de seconde,
+
+00:08:22.980 --> 00:08:25.232
+il a signalé le test Panier Vidé.
+
+00:08:25.832 --> 00:08:29.760
+Utilise un listener pour mesurer ou pour publier des résultats.
+
+00:08:29.760 --> 00:08:32.200
+Jamais pour décider si un test est bon,
+
+00:08:32.200 --> 00:08:34.308
+car cette règle serait cachée de tous.
+
+00:08:35.308 --> 00:08:37.640
+Trois messages, trois situations.
+
+00:08:37.640 --> 00:08:40.040
+Je ne te demande pas la solution complète,
+
+00:08:40.040 --> 00:08:42.700
+seulement la première chose que tu regardes.
+
+00:08:42.700 --> 00:08:44.585
+C'est ce choix qui fait gagner du temps.
+
+00:08:45.185 --> 00:08:48.818
+Mets la vidéo en pause, et réponds avant d'écouter la suite.
+
+00:08:53.818 --> 00:08:55.760
+Pour le premier, la capture.
+
+00:08:55.760 --> 00:08:58.980
+Le panier est peut-être vide, ou on est sur une autre page,
+
+00:08:58.980 --> 00:09:03.140
+ou le sélecteur a changé. L'image fait le tri immédiatement.
+
+00:09:03.140 --> 00:09:06.044
+Augmenter l'attente sans regarder serait une erreur.
+
+00:09:06.644 --> 00:09:10.700
+Pour le deuxième, la variable est restée enfermée dans l'autre mot-clé.
+
+00:09:10.700 --> 00:09:11.892
+Il doit la renvoyer.
+
+00:09:12.492 --> 00:09:16.900
+Pour le troisième, vingt-trois tests ne deviennent pas mauvais en même temps.
+
+00:09:16.900 --> 00:09:19.600
+Le site est arrêté, l'adresse est fausse,
+
+00:09:19.600 --> 00:09:21.667
+ou le programme robot est introuvable.
+
+00:09:22.667 --> 00:09:25.180
+Question. Un test échoue, tu le relances,
+
+00:09:25.180 --> 00:09:27.600
+il passe, et le rapport final est vert.
+
+00:09:27.600 --> 00:09:30.176
+Que fais-tu ? Réponse A, rien, il est vert.
+
+00:09:30.176 --> 00:09:32.917
+Réponse B, je le note et je cherche la cause.
+
+00:09:32.917 --> 00:09:34.764
+Réponse C, je supprime le test.
+
+00:09:35.364 --> 00:09:38.306
+Pense à ce que ce test essaie peut-être de te dire.
+
+00:09:44.906 --> 00:09:49.580
+C'est la réponse B. Un résultat qui change tout seul est une information.
+
+00:09:49.580 --> 00:09:53.340
+Il peut révéler une attente oubliée, mais aussi un vrai défaut du site,
+
+00:09:53.340 --> 00:09:55.440
+qui ne touche que certains clients.
+
+00:09:55.440 --> 00:09:57.500
+Ne rien faire, c'est ignorer l'alarme.
+
+00:09:57.500 --> 00:10:00.368
+Et supprimer le test, c'est l'arracher du mur.
+
+00:10:01.368 --> 00:10:02.364
+On résume.
+
+00:10:02.964 --> 00:10:06.323
+Suis toujours le même ordre, et n'ouvre le code qu'à la fin.
+
+00:10:06.923 --> 00:10:10.214
+Demande-toi qui a tort avant de corriger quoi que ce soit.
+
+00:10:10.814 --> 00:10:14.171
+Ne laisse aucun test instable sans nom ni responsable.
+
+00:10:14.771 --> 00:10:18.120
+Dans le dernier module, on trie les tests avec des tags,
+
+00:10:18.120 --> 00:10:21.940
+on les lance en parallèle, et on confie tout cela à une machine.
+
+00:10:21.940 --> 00:10:23.079
+À tout de suite.

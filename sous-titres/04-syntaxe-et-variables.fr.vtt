@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.020
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.020 --> 00:00:06.180
+Une adresse, un prix, un nom de client.
+
+00:00:06.180 --> 00:00:08.980
+Dans un projet de tests, les valeurs sont partout.
+
+00:00:08.980 --> 00:00:13.240
+Aujourd'hui, on apprend à les nommer, à connaître leur type et à décider qui a le droit
+
+00:00:13.240 --> 00:00:17.582
+de les voir. Et on répond à l'énigme, pourquoi cinq n'est pas égal à cinq.
+
+00:00:18.582 --> 00:00:21.860
+Une variable, c'est une étiquette posée sur une valeur.
+
+00:00:21.860 --> 00:00:23.333
+Elle apporte trois choses.
+
+00:00:23.933 --> 00:00:26.680
+La valeur est écrite à un seul endroit.
+
+00:00:26.680 --> 00:00:30.148
+L'adresse du site change, tu corriges une ligne, pas quarante.
+
+00:00:30.748 --> 00:00:34.400
+Elle porte un nom. Le nombre mille ne veut rien dire tout seul.
+
+00:00:34.400 --> 00:00:36.561
+Solde de départ, tout le monde comprend.
+
+00:00:37.161 --> 00:00:40.840
+Et surtout, on peut la remplacer depuis la ligne de commande.
+
+00:00:40.840 --> 00:00:45.380
+Le même test tourne sur ta machine, puis sur l'environnement de recette,
+
+00:00:45.380 --> 00:00:47.662
+sans modifier une seule lettre du fichier.
+
+00:00:48.662 --> 00:00:50.980
+Robot utilise quatre signes.
+
+00:00:50.980 --> 00:00:53.515
+Le premier caractère te dit à quoi t'attendre.
+
+00:00:54.115 --> 00:00:57.040
+Le dollar, pour une valeur simple, un texte,
+
+00:00:57.040 --> 00:00:59.420
+un nombre, ou n'importe quel objet.
+
+00:00:59.420 --> 00:01:01.552
+C'est celui que tu écriras le plus souvent.
+
+00:01:02.152 --> 00:01:04.000
+L'arobase, pour une liste.
+
+00:01:04.000 --> 00:01:06.260
+Pour lire un élément, on revient au dollar,
+
+00:01:06.260 --> 00:01:08.660
+suivi de la position entre crochets.
+
+00:01:08.660 --> 00:01:11.060
+Attention, on compte à partir de zéro.
+
+00:01:11.660 --> 00:01:15.080
+L'esperluette, le et commercial, pour un dictionnaire.
+
+00:01:15.080 --> 00:01:18.080
+C'est une fiche avec des paires, une clé et sa valeur.
+
+00:01:18.080 --> 00:01:19.675
+Numéro, solde, ville.
+
+00:01:20.275 --> 00:01:23.500
+Et le pourcentage, pour une variable d'environnement,
+
+00:01:23.500 --> 00:01:26.040
+donc une valeur donnée par le système.
+
+00:01:26.040 --> 00:01:29.560
+Après le signe égal, on peut écrire une valeur de secours,
+
+00:01:29.560 --> 00:01:31.708
+au cas où la variable n'existe pas.
+
+00:01:32.708 --> 00:01:35.340
+Voici les trois formes dans un vrai fichier.
+
+00:01:35.340 --> 00:01:38.013
+Un client, trois villes, et la fiche d'un compte.
+
+00:01:38.613 --> 00:01:40.924
+On lit le client avec son nom, tout simplement.
+
+00:01:41.524 --> 00:01:44.157
+Dans la liste, zéro donne la première ville,
+
+00:01:44.157 --> 00:01:47.000
+Meknès. Et moins un donne la dernière,
+
+00:01:47.000 --> 00:01:50.826
+Casablanca. C'est pratique quand on ne connaît pas la longueur de la liste.
+
+00:01:51.426 --> 00:01:54.220
+Dans le dictionnaire, on demande la clé.
+
+00:01:54.220 --> 00:01:58.840
+Le numéro du compte, ou on vérifie seulement que la clé solde est présente.
+
+00:01:58.840 --> 00:02:01.480
+Ce dernier mot-clé vient de la bibliothèque Collections,
+
+00:02:01.480 --> 00:02:02.773
+qu'il faut importer.
+
+00:02:03.773 --> 00:02:05.840
+Un piège se cache dans le choix du signe,
+
+00:02:05.840 --> 00:02:07.952
+au moment où tu appelles un mot-clé.
+
+00:02:08.552 --> 00:02:11.620
+Avec le dollar, tu donnes la liste entière.
+
+00:02:11.620 --> 00:02:14.920
+Le mot-clé reçoit un seul argument, le sac fermé.
+
+00:02:14.920 --> 00:02:18.327
+C'est ce que veut un mot-clé qui compte les éléments, par exemple.
+
+00:02:18.927 --> 00:02:21.540
+Avec l'arobase, tu ouvres le sac.
+
+00:02:21.540 --> 00:02:23.600
+Trois villes deviennent trois arguments.
+
+00:02:23.600 --> 00:02:28.180
+Si un message te dit que le mot-clé attendait trois arguments et n'en a reçu qu'un,
+
+00:02:28.180 --> 00:02:29.720
+regarde ce signe en premier.
+
+00:02:29.720 --> 00:02:30.553
+C'est souvent lui.
+
+00:02:31.553 --> 00:02:34.377
+Certaines variables existent sans que tu les crées.
+
+00:02:34.977 --> 00:02:37.140
+Empty, pour un texte vide.
+
+00:02:37.140 --> 00:02:40.040
+Laisser une case vide dans le fichier ne marche pas,
+
+00:02:40.040 --> 00:02:44.535
+Robot l'ignore. On l'utilisera pour tester un formulaire sans rien saisir.
+
+00:02:45.135 --> 00:02:49.520
+Space, pour un espace. Robot supprime les espaces en fin de ligne,
+
+00:02:49.520 --> 00:02:52.685
+alors on écrit celui-ci noir sur blanc quand il compte.
+
+00:02:53.285 --> 00:02:56.020
+Curdir, le dossier du fichier en cours.
+
+00:02:56.020 --> 00:02:59.220
+Grâce à lui, ton test trouve son fichier de données,
+
+00:02:59.220 --> 00:03:01.488
+quel que soit l'endroit d'où tu lances la commande.
+
+00:03:02.088 --> 00:03:04.889
+Et vrai, faux et rien, les trois valeurs de Python.
+
+00:03:04.889 --> 00:03:07.528
+Écrites sans dollar, ce ne seraient que des mots.
+
+00:03:08.528 --> 00:03:11.640
+Voici un fichier avec trois pannes volontaires.
+
+00:03:11.640 --> 00:03:14.220
+On va toutes les comprendre avant la fin du module.
+
+00:03:14.820 --> 00:03:16.920
+La première est notre énigme.
+
+00:03:16.920 --> 00:03:20.340
+Le message dit, cinq, integer, est différent de cinq,
+
+00:03:20.340 --> 00:03:23.180
+string. Integer, c'est un nombre entier.
+
+00:03:23.180 --> 00:03:26.360
+String, c'est un texte. Pour l'œil, c'est pareil.
+
+00:03:26.360 --> 00:03:28.965
+Pour la machine, l'un se calcule et l'autre s'écrit.
+
+00:03:29.565 --> 00:03:32.640
+La deuxième dit qu'une variable n'existe pas,
+
+00:03:32.640 --> 00:03:34.600
+alors qu'on vient de la calculer.
+
+00:03:34.600 --> 00:03:36.652
+Nous verrons que c'est une question de portée.
+
+00:03:37.252 --> 00:03:41.600
+La troisième refuse de transformer le mot quarante en nombre entier.
+
+00:03:41.600 --> 00:03:43.640
+Et ça, c'est une bonne nouvelle.
+
+00:03:43.640 --> 00:03:46.020
+L'erreur arrive tout de suite, au bon endroit,
+
+00:03:46.020 --> 00:03:47.710
+avec un message clair.
+
+00:03:48.710 --> 00:03:54.280
+Retiens cette phrase. Tout ce que tu écris directement dans un fichier Robot est un texte,
+
+00:03:54.280 --> 00:03:56.388
+même si cela ressemble à un nombre.
+
+00:03:56.988 --> 00:03:59.840
+Evaluate, lui, renvoie un vrai nombre.
+
+00:03:59.840 --> 00:04:02.280
+On compare donc un nombre avec un texte,
+
+00:04:02.280 --> 00:04:04.002
+et Robot a raison de refuser.
+
+00:04:04.602 --> 00:04:07.386
+Première solution, dollar, accolades, cinq.
+
+00:04:07.386 --> 00:04:09.854
+Cette écriture fabrique un vrai nombre.
+
+00:04:10.454 --> 00:04:14.220
+Deuxième solution, on garde le texte et on demande une conversion,
+
+00:04:14.220 --> 00:04:16.118
+avec type égal int.
+
+00:04:16.718 --> 00:04:21.380
+Troisième solution, un mot-clé qui convertit les deux côtés avant de comparer.
+
+00:04:21.380 --> 00:04:23.920
+Choisis-en une et garde-la dans tout le projet.
+
+00:04:23.920 --> 00:04:27.193
+Moi, je préfère la première, elle est courte et visible.
+
+00:04:28.193 --> 00:04:30.840
+Pour créer une variable pendant un test,
+
+00:04:30.840 --> 00:04:34.060
+on utilise l'instruction VAR, en majuscules.
+
+00:04:34.060 --> 00:04:36.163
+Elle existe depuis la version sept.
+
+00:04:36.763 --> 00:04:39.000
+Et depuis la version sept point trois,
+
+00:04:39.000 --> 00:04:41.300
+on peut écrire le type après deux points.
+
+00:04:41.300 --> 00:04:44.557
+Un âge entier, un prix décimal, une vraie date.
+
+00:04:45.157 --> 00:04:48.440
+Regarde le prix. Decimal calcule exactement,
+
+00:04:48.440 --> 00:04:53.060
+alors que les nombres à virgule habituels font parfois de minuscules erreurs.
+
+00:04:53.060 --> 00:04:55.753
+Pour de l'argent, utilise toujours Decimal.
+
+00:04:56.353 --> 00:05:00.260
+Et comme la date est une vraie date, on peut lui demander son année.
+
+00:05:00.260 --> 00:05:03.862
+Avec un simple texte, il aurait fallu le découper à la main.
+
+00:05:04.462 --> 00:05:07.260
+Enfin, le réglage scope donne la portée.
+
+00:05:07.260 --> 00:05:08.886
+Voyons ce que cela veut dire.
+
+00:05:09.886 --> 00:05:13.460
+La portée, c'est la zone où une variable est visible.
+
+00:05:13.460 --> 00:05:15.798
+Pense à une conversation dans une pièce fermée.
+
+00:05:15.798 --> 00:05:18.522
+Ceux qui sont dedans entendent, les autres non.
+
+00:05:19.122 --> 00:05:23.300
+Par défaut, une variable créée dans un mot-clé reste dans la pièce.
+
+00:05:23.300 --> 00:05:26.200
+Le test qui a appelé le mot-clé ne la voit pas.
+
+00:05:26.200 --> 00:05:28.840
+Voilà l'explication de notre deuxième panne.
+
+00:05:28.840 --> 00:05:31.992
+Le reste était bien calculé, mais dans une autre pièce.
+
+00:05:32.992 --> 00:05:36.740
+Il y a cinq portées. Locale, c'est la valeur par défaut,
+
+00:05:36.740 --> 00:05:38.480
+le mot-clé ou le test en cours.
+
+00:05:39.080 --> 00:05:42.220
+Test, c'est le test entier, avec sa préparation,
+
+00:05:42.220 --> 00:05:44.965
+son nettoyage et tous les mots-clés qu'il appelle.
+
+00:05:45.565 --> 00:05:47.465
+Suite, c'est le fichier en cours.
+
+00:05:47.465 --> 00:05:51.376
+Suites, au pluriel, ajoute les dossiers et fichiers situés en dessous.
+
+00:05:51.976 --> 00:05:54.520
+Et globale, c'est toute l'exécution.
+
+00:05:54.520 --> 00:05:58.700
+Plus tu vas vers la droite, plus la variable crée des liens invisibles entre les tests.
+
+00:05:58.700 --> 00:06:03.660
+Un test la modifie, un autre échoue, et personne ne comprend pourquoi.
+
+00:06:03.660 --> 00:06:05.987
+Garde toujours la portée la plus petite.
+
+00:06:06.987 --> 00:06:08.760
+Comment réparer proprement ?
+
+00:06:08.760 --> 00:06:10.580
+Pas en agrandissant la portée.
+
+00:06:10.580 --> 00:06:12.813
+On fait sortir la valeur par la porte.
+
+00:06:13.413 --> 00:06:15.900
+Le mot-clé se termine par RETURN.
+
+00:06:15.900 --> 00:06:18.235
+Il rend le résultat à celui qui l'a appelé.
+
+00:06:18.835 --> 00:06:22.420
+Et le test récupère cette valeur dans sa propre variable,
+
+00:06:22.420 --> 00:06:25.340
+puis il la vérifie. Tout est visible sur la ligne.
+
+00:06:25.340 --> 00:06:29.063
+On sait d'où vient la valeur, sans chercher dans un autre fichier.
+
+00:06:29.663 --> 00:06:33.140
+Dans Evaluate, remarque le dollar sans accolades.
+
+00:06:33.140 --> 00:06:36.520
+Il donne à Python l'objet lui-même, avec son type.
+
+00:06:36.520 --> 00:06:39.032
+C'est l'écriture à préférer dans une expression.
+
+00:06:40.032 --> 00:06:43.709
+Une même variable peut être définie à plusieurs endroits.
+
+00:06:43.709 --> 00:06:47.132
+Robot suit un ordre fixe, du plus fort au plus faible.
+
+00:06:47.732 --> 00:06:49.840
+La ligne de commande gagne toujours.
+
+00:06:49.840 --> 00:06:53.341
+C'est voulu, elle permet de tout régler sans modifier un fichier.
+
+00:06:53.941 --> 00:06:56.420
+Ensuite vient un fichier de variables,
+
+00:06:56.420 --> 00:06:58.320
+donné lui aussi à la commande.
+
+00:06:58.320 --> 00:07:01.139
+Utile pour regrouper les réglages d'un environnement.
+
+00:07:01.739 --> 00:07:04.640
+Puis la section Variables du fichier de test,
+
+00:07:04.640 --> 00:07:07.260
+et en dernier, les ressources importées.
+
+00:07:07.260 --> 00:07:10.300
+En pratique, tu mets des valeurs par défaut dans les fichiers,
+
+00:07:10.300 --> 00:07:13.569
+et la machine d'intégration continue les remplace.
+
+00:07:14.569 --> 00:07:18.180
+La preuve par l'exemple. Le fichier contient la langue française,
+
+00:07:18.180 --> 00:07:20.393
+et le test affiche f r.
+
+00:07:20.993 --> 00:07:24.300
+Avec l'option tiret v, je donne une autre valeur.
+
+00:07:24.300 --> 00:07:28.320
+Le fichier n'a pas changé, et pourtant le test affiche e n.
+
+00:07:28.320 --> 00:07:30.860
+Remarque les deux points entre le nom et la valeur,
+
+00:07:30.860 --> 00:07:32.541
+sans dollar ni accolades.
+
+00:07:33.141 --> 00:07:37.720
+C'est exactement comme cela que tu changeras de navigateur ou d'environnement.
+
+00:07:37.720 --> 00:07:40.096
+Un seul code, plusieurs situations.
+
+00:07:41.096 --> 00:07:44.320
+À toi. La même variable a plusieurs définitions.
+
+00:07:44.320 --> 00:07:46.840
+Pour chacun des trois cas, donne la valeur finale,
+
+00:07:46.840 --> 00:07:49.004
+et dis quelle règle tu appliques.
+
+00:07:49.604 --> 00:07:53.177
+Mets en pause, et relis le schéma des priorités si besoin.
+
+00:07:58.177 --> 00:08:00.340
+Dans le premier cas, chrome.
+
+00:08:00.340 --> 00:08:04.499
+La section Variables du fichier de test passe avant une ressource importée.
+
+00:08:05.099 --> 00:08:10.510
+Dans le deuxième, edge. Le fichier donné à la commande passe avant le fichier de test.
+
+00:08:11.110 --> 00:08:13.300
+Dans le troisième, safari.
+
+00:08:13.300 --> 00:08:15.320
+L'option tiret v bat tout le monde.
+
+00:08:15.320 --> 00:08:20.193
+Si un jour une valeur te surprend, cherche d'abord dans la commande qui a lancé les tests.
+
+00:08:21.193 --> 00:08:23.900
+Dernier point, important en entreprise.
+
+00:08:23.900 --> 00:08:26.882
+Un mot de passe ne doit jamais finir dans un rapport.
+
+00:08:27.482 --> 00:08:32.720
+Depuis la version sept point quatre, on peut déclarer une variable de type Secret.
+
+00:08:32.720 --> 00:08:35.345
+La valeur vient de l'environnement, pas du fichier.
+
+00:08:35.945 --> 00:08:38.380
+Quand on l'affiche, Robot écrit le mot secret,
+
+00:08:38.380 --> 00:08:39.998
+à la place de la valeur.
+
+00:08:40.598 --> 00:08:43.480
+Attention, masqué ne veut pas dire chiffré.
+
+00:08:43.480 --> 00:08:47.100
+Si tu demandes explicitement la valeur contenue dans l'objet,
+
+00:08:47.100 --> 00:08:52.754
+elle peut apparaître. Un secret se protège d'abord en le gardant hors du code et hors de Git.
+
+00:08:53.754 --> 00:08:58.200
+Question. Le test A crée une commande et garde son numéro pour toute la suite.
+
+00:08:58.200 --> 00:09:02.620
+Le test B lit ce numéro. Que se passe-t-il si tu lances B tout seul ?
+
+00:09:02.620 --> 00:09:05.540
+Réponse A, B passe, car Robot lance A d'abord.
+
+00:09:05.540 --> 00:09:08.520
+Réponse B, il échoue, la variable n'existe pas.
+
+00:09:08.520 --> 00:09:11.200
+Réponse C, il utilise le numéro de la veille.
+
+00:09:11.800 --> 00:09:14.772
+Imagine l'exécution, ligne après ligne, et choisis.
+
+00:09:21.372 --> 00:09:23.818
+C'est la réponse B, variable introuvable.
+
+00:09:23.818 --> 00:09:27.180
+Robot ne devine pas les dépendances entre les tests,
+
+00:09:27.180 --> 00:09:31.320
+donc A n'est pas lancé. Et rien n'est gardé d'une exécution à l'autre.
+
+00:09:31.320 --> 00:09:35.000
+La vraie correction, c'est que chaque test crée sa propre commande,
+
+00:09:35.000 --> 00:09:37.215
+avec un mot-clé qui renvoie le numéro.
+
+00:09:38.215 --> 00:09:39.210
+On résume.
+
+00:09:39.810 --> 00:09:42.160
+Un nombre écrit tel quel est un texte.
+
+00:09:42.160 --> 00:09:45.457
+Pour un vrai nombre, dollar et accolades, ou un type.
+
+00:09:46.057 --> 00:09:49.436
+Garde les variables dans la plus petite zone possible.
+
+00:09:50.036 --> 00:09:52.300
+Fais sortir les résultats avec RETURN,
+
+00:09:52.300 --> 00:09:54.597
+et non par une variable globale.
+
+00:09:55.197 --> 00:09:59.080
+Et souviens-toi que la ligne de commande passe avant tout le reste.
+
+00:09:59.080 --> 00:10:04.120
+Dans le prochain module, on écrit nos propres mots-clés et on les partage dans une ressource.
+
+00:10:04.120 --> 00:10:07.940
+C'est là que ton projet commence à ressembler à un vrai projet.
+
+00:10:07.940 --> 00:10:09.017
+À tout de suite.

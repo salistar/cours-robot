@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.303
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:03.303 --> 00:00:05.730
+Robot est fait pour raconter des histoires,
+
+00:00:05.730 --> 00:00:08.060
+Python est fait pour réfléchir.
+
+00:00:08.060 --> 00:00:11.400
+Quand un calcul devient compliqué, on passe de l'un à l'autre.
+
+00:00:11.400 --> 00:00:15.200
+Et tu vas voir qu'une fonction de trois lignes suffit pour créer un mot-clé.
+
+00:00:15.200 --> 00:00:17.780
+Si tu n'as jamais écrit de Python, reste,
+
+00:00:17.780 --> 00:00:18.914
+on explique chaque ligne.
+
+00:00:19.914 --> 00:00:21.820
+Quand faut-il écrire du Python ?
+
+00:00:21.820 --> 00:00:23.248
+Voici comment je décide.
+
+00:00:23.848 --> 00:00:26.720
+Si c'est une suite d'actions, reste dans Robot.
+
+00:00:26.720 --> 00:00:28.940
+Ouvrir, remplir, cliquer, vérifier.
+
+00:00:28.940 --> 00:00:31.718
+Ton équipe entière pourra lire et corriger.
+
+00:00:32.318 --> 00:00:35.640
+S'il y a un calcul, un tri, un format de fichier,
+
+00:00:35.640 --> 00:00:39.500
+ou deux boucles l'une dans l'autre, écris une fonction Python.
+
+00:00:39.500 --> 00:00:43.416
+Elle sera plus courte, plus rapide, et tu pourras la tester seule.
+
+00:00:44.016 --> 00:00:46.940
+Et avant d'écrire quoi que ce soit, cherche.
+
+00:00:46.940 --> 00:00:49.840
+Il existe des bibliothèques pour les bases de données,
+
+00:00:49.840 --> 00:00:51.800
+les fichiers, les connexions à distance.
+
+00:00:51.800 --> 00:00:55.306
+Le meilleur code est celui que tu n'as pas à maintenir.
+
+00:00:56.306 --> 00:00:58.660
+Voici un fichier Python complet.
+
+00:00:58.660 --> 00:01:01.719
+Il contient deux fonctions, et Robot y verra deux mots-clés.
+
+00:01:02.319 --> 00:01:05.200
+Une fonction commence par def, puis son nom.
+
+00:01:05.200 --> 00:01:07.380
+Les mots sont séparés par des tirets bas.
+
+00:01:07.380 --> 00:01:10.080
+Pour Robot, ces tirets deviennent des espaces.
+
+00:01:10.080 --> 00:01:12.102
+Le mot-clé s'appellera Compter Les Mots.
+
+00:01:12.702 --> 00:01:15.920
+Le texte entre trois guillemets est la documentation.
+
+00:01:15.920 --> 00:01:17.721
+Elle apparaîtra dans le journal.
+
+00:01:18.321 --> 00:01:20.280
+Le calcul tient en une ligne.
+
+00:01:20.280 --> 00:01:23.240
+On découpe le texte aux espaces, on compte les morceaux,
+
+00:01:23.240 --> 00:01:24.920
+et on renvoie le résultat.
+
+00:01:25.520 --> 00:01:28.680
+La deuxième fonction est une vérification.
+
+00:01:28.680 --> 00:01:32.020
+Si la condition n'est pas respectée, elle lève une erreur.
+
+00:01:32.020 --> 00:01:36.180
+C'est tout le secret. En Python, une erreur levée fait échouer le mot-clé,
+
+00:01:36.180 --> 00:01:38.876
+et son texte devient le message du test.
+
+00:01:39.876 --> 00:01:42.760
+Une seule ligne suffit pour importer le fichier.
+
+00:01:42.760 --> 00:01:45.752
+On donne son chemin, à partir du fichier de test.
+
+00:01:46.352 --> 00:01:49.739
+On appelle le premier mot-clé, et on récupère le résultat.
+
+00:01:50.339 --> 00:01:55.600
+La fonction renvoie un vrai nombre, donc on compare avec trois entre accolades.
+
+00:01:55.600 --> 00:01:58.745
+Les types traversent la frontière entre Robot et Python.
+
+00:01:59.345 --> 00:02:01.780
+Le deuxième mot-clé ne renvoie rien.
+
+00:02:01.780 --> 00:02:04.008
+S'il ne se plaint pas, c'est que tout va bien.
+
+00:02:05.008 --> 00:02:08.880
+Pour une bibliothèque plus sérieuse, on utilise une classe,
+
+00:02:08.880 --> 00:02:12.300
+donc un objet qui garde des informations entre deux appels.
+
+00:02:12.300 --> 00:02:15.989
+Et on y colle deux étiquettes, qu'on appelle des décorateurs.
+
+00:02:16.589 --> 00:02:19.860
+Library, au-dessus de la classe, et keyword,
+
+00:02:19.860 --> 00:02:22.080
+au-dessus de chaque méthode à publier.
+
+00:02:22.080 --> 00:02:25.060
+Tout ce qui n'a pas l'étiquette keyword reste privé.
+
+00:02:25.060 --> 00:02:28.858
+Tes petites fonctions internes ne polluent donc pas la liste des mots-clés.
+
+00:02:29.858 --> 00:02:34.060
+Voici un cas d'école, un simulateur d'autorisation de paiement.
+
+00:02:34.060 --> 00:02:36.920
+Il répond comme un petit serveur de carte bancaire,
+
+00:02:36.920 --> 00:02:38.091
+sans aucun réseau.
+
+00:02:38.691 --> 00:02:42.320
+La méthode init reçoit les réglages au moment de l'import.
+
+00:02:42.320 --> 00:02:45.075
+Ici, un plafond, avec cinq mille par défaut.
+
+00:02:45.675 --> 00:02:48.960
+Le mot-clé reçoit un montant, un solde et un canal,
+
+00:02:48.960 --> 00:02:52.398
+tous avec leur type. Decimal, parce qu'on parle d'argent.
+
+00:02:52.998 --> 00:02:57.020
+Un montant négatif n'a pas de sens, on le refuse tout de suite,
+
+00:02:57.020 --> 00:02:59.305
+et le message contient la valeur reçue.
+
+00:02:59.905 --> 00:03:01.909
+Ensuite la règle, en deux temps.
+
+00:03:01.909 --> 00:03:04.740
+Cinquante et un si le solde ne suffit pas,
+
+00:03:04.740 --> 00:03:06.540
+sinon zéro zéro, c'est un accord.
+
+00:03:06.540 --> 00:03:10.720
+Puis, si le plafond est dépassé, la réponse devient soixante et un,
+
+00:03:10.720 --> 00:03:11.806
+quoi qu'il arrive.
+
+00:03:12.406 --> 00:03:16.120
+Enfin, on garde le code en mémoire, on écrit une ligne dans le journal,
+
+00:03:16.120 --> 00:03:17.775
+et on rend le code.
+
+00:03:18.775 --> 00:03:21.780
+À l'import, on règle le plafond à trois mille.
+
+00:03:21.780 --> 00:03:24.720
+Le même code peut donc servir à plusieurs banques,
+
+00:03:24.720 --> 00:03:26.496
+avec des réglages différents.
+
+00:03:27.096 --> 00:03:29.140
+Deux cents demandés, mille sur le compte,
+
+00:03:29.140 --> 00:03:30.249
+paiement accepté.
+
+00:03:30.849 --> 00:03:32.940
+Mille un demandés, mille sur le compte,
+
+00:03:32.940 --> 00:03:36.746
+refusé. Tu reconnais la valeur limite du module précédent.
+
+00:03:37.346 --> 00:03:39.960
+Trois mille un, avec un compte bien rempli,
+
+00:03:39.960 --> 00:03:42.580
+refusé pour une autre raison, le plafond.
+
+00:03:42.580 --> 00:03:47.270
+Toute la logique est en Python, et pourtant n'importe qui peut lire ces trois tests.
+
+00:03:48.270 --> 00:03:51.900
+Comment le texte mille un est-il devenu un nombre décimal ?
+
+00:03:51.900 --> 00:03:53.690
+C'est Robot qui a fait le travail.
+
+00:03:54.290 --> 00:03:57.640
+Avant d'appeler la fonction, il lit les types que tu as déclarés,
+
+00:03:57.640 --> 00:03:59.800
+et il convertit chaque valeur.
+
+00:03:59.800 --> 00:04:04.120
+Même le mot internet devient un élément de la liste des canaux autorisés.
+
+00:04:04.120 --> 00:04:08.469
+Un canal qui n'existe pas serait refusé avant même d'entrer dans ton code.
+
+00:04:09.069 --> 00:04:11.380
+Déclare donc toujours les types.
+
+00:04:11.380 --> 00:04:14.180
+Sans eux, ta fonction reçoit des textes.
+
+00:04:14.180 --> 00:04:17.860
+Et comparer deux textes comme si c'étaient des nombres donne des résultats faux,
+
+00:04:17.860 --> 00:04:19.849
+sans aucune erreur visible.
+
+00:04:20.849 --> 00:04:23.140
+Regarde le premier message.
+
+00:04:23.140 --> 00:04:25.180
+C'est notre propre phrase, en français,
+
+00:04:25.180 --> 00:04:29.450
+avec les deux valeurs. Pas besoin d'ouvrir le journal pour comprendre.
+
+00:04:30.050 --> 00:04:32.020
+Le deuxième vient de Robot.
+
+00:04:32.020 --> 00:04:34.920
+Il refuse de convertir deux cents, écrit en lettres,
+
+00:04:34.920 --> 00:04:36.902
+et il cite le nom de l'argument.
+
+00:04:37.502 --> 00:04:40.100
+Le troisième vient de notre contrôle.
+
+00:04:40.100 --> 00:04:43.940
+Le début, ValueError, est ajouté parce que c'est une erreur de valeur,
+
+00:04:43.940 --> 00:04:46.380
+et non une vérification ratée.
+
+00:04:46.380 --> 00:04:50.351
+Un bon message contient toujours ce que l'on voulait et ce que l'on a reçu.
+
+00:04:51.351 --> 00:04:54.300
+Une panne très fréquente, et très mal lue.
+
+00:04:54.300 --> 00:04:57.800
+L'œil va tout de suite vers le bas, aucun mot-clé avec ce nom.
+
+00:04:57.800 --> 00:04:59.840
+On vérifie l'orthographe, elle est bonne,
+
+00:04:59.840 --> 00:05:01.459
+et on perd vingt minutes.
+
+00:05:02.059 --> 00:05:04.760
+Lis plutôt la première erreur, tout en haut.
+
+00:05:04.760 --> 00:05:06.660
+La bibliothèque n'existe pas.
+
+00:05:06.660 --> 00:05:08.895
+J'ai oublié un s dans le nom du fichier.
+
+00:05:09.495 --> 00:05:12.800
+Le mot-clé introuvable n'est qu'une conséquence.
+
+00:05:12.800 --> 00:05:17.180
+Dans une exécution, la première erreur explique souvent toutes les autres.
+
+00:05:17.180 --> 00:05:18.648
+Commence toujours par le haut.
+
+00:05:19.648 --> 00:05:22.320
+Notre classe garde une liste des codes.
+
+00:05:22.320 --> 00:05:24.820
+Combien de temps ? Cela dépend de sa portée,
+
+00:05:24.820 --> 00:05:26.077
+le réglage scope.
+
+00:05:26.677 --> 00:05:29.560
+Avec test, chaque test reçoit un objet neuf,
+
+00:05:29.560 --> 00:05:32.709
+donc une liste vide. C'est le réglage le plus sûr.
+
+00:05:33.309 --> 00:05:36.676
+Avec suite, tous les tests du fichier partagent le même objet.
+
+00:05:37.276 --> 00:05:41.140
+Avec global, il n'y a qu'un seul objet du début à la fin.
+
+00:05:41.140 --> 00:05:44.200
+Le danger, c'est qu'un test voit les restes du précédent.
+
+00:05:44.200 --> 00:05:47.840
+Un test qui passe seul, et échoue dans la suite complète,
+
+00:05:47.840 --> 00:05:48.915
+vient souvent de là.
+
+00:05:49.915 --> 00:05:54.404
+Je t'avais promis le mot-clé qui lit les données du module précédent. Le voici.
+
+00:05:55.004 --> 00:05:58.120
+Python est livré avec un module csv.
+
+00:05:58.120 --> 00:06:01.560
+Il gère les guillemets, les séparateurs et les cases vides,
+
+00:06:01.560 --> 00:06:05.424
+tous ces détails où l'on se trompe quand on découpe le texte soi-même.
+
+00:06:06.024 --> 00:06:09.100
+On ouvre le fichier en précisant l'encodage,
+
+00:06:09.100 --> 00:06:13.226
+sinon les accents deviennent illisibles sur certaines machines Windows.
+
+00:06:13.826 --> 00:06:18.019
+Et chaque ligne devient une fiche, dont les clés sont les titres des colonnes.
+
+00:06:18.019 --> 00:06:20.000
+Robot reçoit une liste de dictionnaires,
+
+00:06:20.000 --> 00:06:21.311
+qu'il sait parcourir.
+
+00:06:22.311 --> 00:06:24.800
+Deux extraits de la bibliothèque du projet,
+
+00:06:24.800 --> 00:06:25.936
+celle de la boutique.
+
+00:06:26.536 --> 00:06:30.220
+Convertir un prix affiché, avec sa virgule et son symbole,
+
+00:06:30.220 --> 00:06:33.380
+en un nombre exact. On enlève le symbole,
+
+00:06:33.380 --> 00:06:37.020
+on remplace la virgule par un point, on retire les espaces.
+
+00:06:37.020 --> 00:06:39.726
+En Robot, cela ferait quatre lignes peu lisibles.
+
+00:06:40.326 --> 00:06:45.060
+Et cette méthode récupère le navigateur ouvert par SeleniumLibrary.
+
+00:06:45.060 --> 00:06:48.820
+C'est grâce à elle que nous avons pu simuler la panne du serveur.
+
+00:06:48.820 --> 00:06:52.900
+Son nom commence par un tiret bas, et elle n'a pas l'étiquette keyword.
+
+00:06:52.900 --> 00:06:55.333
+Elle reste donc invisible pour les tests.
+
+00:06:56.333 --> 00:07:00.523
+Avant d'écrire un test, demande à Robot ce qu'il voit dans ton fichier.
+
+00:07:01.123 --> 00:07:03.900
+Quatre fonctions étiquetées, quatre mots-clés.
+
+00:07:03.900 --> 00:07:06.755
+Notre fonction privée n'apparaît pas, tout est normal.
+
+00:07:07.355 --> 00:07:10.420
+Si un nom manque, tu as oublié une étiquette.
+
+00:07:10.420 --> 00:07:14.020
+Et si Python affiche une erreur, elle concerne ton fichier,
+
+00:07:14.020 --> 00:07:17.991
+pas ton test. Tu as séparé les deux problèmes en une seule commande.
+
+00:07:18.991 --> 00:07:21.080
+Ta bibliothèque est du code.
+
+00:07:21.080 --> 00:07:23.660
+Si elle se trompe, tous tes tests se trompent avec elle,
+
+00:07:23.660 --> 00:07:26.945
+et en silence. Alors, elle a ses propres tests.
+
+00:07:27.545 --> 00:07:30.760
+On utilise unittest, livré avec Python.
+
+00:07:30.760 --> 00:07:33.908
+Il n'y a rien à installer, et Robot n'est même pas lancé.
+
+00:07:34.508 --> 00:07:37.934
+Le premier test essaie neuf cent quatre-vingt-dix-neuf,
+
+00:07:37.934 --> 00:07:40.740
+mille, et mille un, autour du solde.
+
+00:07:40.740 --> 00:07:45.031
+Le second envoie des numéros de carte invalides et vérifie qu'ils sont refusés.
+
+00:07:45.631 --> 00:07:48.090
+La durée affichée est de zéro seconde,
+
+00:07:48.090 --> 00:07:54.080
+arrondie. À cette vitesse, il n'y a aucune excuse pour ne pas les lancer à chaque modification.
+
+00:07:55.080 --> 00:07:57.760
+À toi d'écrire. Commence par les espaces,
+
+00:07:57.760 --> 00:08:00.140
+puis les contrôles, puis le résultat.
+
+00:08:00.140 --> 00:08:02.560
+Écris d'abord les valeurs que tu vas essayer,
+
+00:08:02.560 --> 00:08:04.588
+avant la première ligne de code.
+
+00:08:05.188 --> 00:08:08.191
+Mets la vidéo en pause, et n'oublie pas la question.
+
+00:08:13.191 --> 00:08:14.701
+On enlève les espaces.
+
+00:08:15.301 --> 00:08:18.680
+On refuse tout ce qui n'est pas composé uniquement de chiffres,
+
+00:08:18.680 --> 00:08:21.000
+ou dont la longueur est impossible.
+
+00:08:21.000 --> 00:08:24.380
+Remarque le message. Il ne répète pas le numéro reçu,
+
+00:08:24.380 --> 00:08:25.202
+et c'est voulu.
+
+00:08:25.802 --> 00:08:28.362
+On assemble le début, les étoiles et la fin.
+
+00:08:28.962 --> 00:08:32.160
+Et la question ? Le masquage arrive trop tard.
+
+00:08:32.160 --> 00:08:34.860
+Le numéro complet a été donné en argument,
+
+00:08:34.860 --> 00:08:36.880
+il est donc déjà dans le journal.
+
+00:08:36.880 --> 00:08:41.510
+La seule vraie protection est de ne jamais utiliser une vraie carte dans un test.
+
+00:08:42.510 --> 00:08:44.680
+Question. Deux erreurs s'affichent.
+
+00:08:44.680 --> 00:08:46.960
+D'abord, la bibliothèque n'existe pas.
+
+00:08:46.960 --> 00:08:48.980
+Ensuite, aucun mot-clé avec ce nom.
+
+00:08:48.980 --> 00:08:52.120
+Que corriges-tu d'abord ? Réponse A, le nom du mot-clé.
+
+00:08:52.120 --> 00:08:54.880
+Réponse B, le chemin de la bibliothèque.
+
+00:08:54.880 --> 00:08:56.973
+Réponse C, la portée de la classe.
+
+00:08:57.573 --> 00:09:00.873
+Laquelle des deux erreurs est la cause de l'autre ? Réfléchis.
+
+00:09:07.473 --> 00:09:10.280
+C'est la réponse B. Sans la bibliothèque,
+
+00:09:10.280 --> 00:09:12.260
+aucun de ses mots-clés n'existe.
+
+00:09:12.260 --> 00:09:15.160
+Changer le nom dans le test ne servirait à rien.
+
+00:09:15.160 --> 00:09:18.020
+Et la portée décide de la durée de vie de l'objet,
+
+00:09:18.020 --> 00:09:19.508
+elle n'empêche pas de le trouver.
+
+00:09:20.508 --> 00:09:21.503
+On résume.
+
+00:09:22.103 --> 00:09:25.668
+Garde l'histoire dans Robot, et confie les calculs à Python.
+
+00:09:26.268 --> 00:09:29.832
+Déclare les types, et écris des messages qui donnent les deux valeurs.
+
+00:09:30.432 --> 00:09:34.320
+Teste ta bibliothèque, car tous tes tests lui font confiance.
+
+00:09:34.320 --> 00:09:38.800
+Et garde-la petite. Une bibliothèque de deux mille lignes que toi seul comprends n'aide
+
+00:09:38.800 --> 00:09:41.340
+personne, même si elle est brillante.
+
+00:09:41.340 --> 00:09:44.833
+Range un sujet par fichier, comme nous l'avons fait pour les pages.
+
+00:09:45.433 --> 00:09:49.420
+Dans le prochain module, on revient dans Robot pour les conditions,
+
+00:09:49.420 --> 00:09:51.380
+les boucles et les erreurs prévues.
+
+00:09:51.380 --> 00:09:53.460
+Et on démasquera un test qui ment.
+
+00:09:53.460 --> 00:09:54.557
+À tout de suite.

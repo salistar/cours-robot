@@ -11,6 +11,7 @@ Un cours vidéo en français, en 12 modules, pour passer du premier mot-clé à 
 - **Suivre le cours en ligne** : https://salistar.com/formation/robot
 - **Support écrit** : [PDF, 19 pages](support/cours-robot.pdf)
 - **Travaux pratiques et corrigés** : [archive ZIP](support/tp-robot.zip) ou dossier [tp](tp)
+- **Vidéos** : 12 modules, 2 h 01 au total, dans la [publication « videos »](../../releases/tag/videos), sous-titres dans [sous-titres](sous-titres)
 
 ## Programme
 
